@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Zorvane Rift",
+  "short_name": "Zorvane",
+  "description": "3D third-person shooter and battle royale by Alamin Opemipo Abisiga (@lord-999999) and PALMEGA AI.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#07111f",
+  "theme_color": "#111111",
+  "categories": ["games"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
