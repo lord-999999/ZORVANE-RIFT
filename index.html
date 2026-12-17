@@ -1694,7 +1694,7 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
   const bOK=gl.getProgramParameter(bpg,gl.LINK_STATUS),bV=gl.getUniformLocation(bpg,'V');let BK=null,BK0=null,BKS='',CHK=[];
   const wcat=(b,i)=>b.k?b.k:i<4?'mainwall':b.w===.5&&b.h===2.4?'trunk':Math.max(b.w,b.l)>=Math.min(b.w,b.l)*2.5?'wall':b.h>=.5?'block':null;
   function bake(){for(const c of CHK)gl.deleteBuffer(c.buf);CHK=[];const M=new Map(),fo=SHP[SH.fol][0];
-   const add=(b,cat)=>{b._bk=0;if(!bOK||(cat&&SKIN_TEX[skKey(cat)]))return;const id=Math.floor(b.x/32)+','+Math.floor(b.z/32);let c=M.get(id);if(!c)M.set(id,c={d:[],x0:1e9,x1:-1e9,z0:1e9,z1:-1e9});
+   const add=(b,cat)=>{b._bk=0;if(cat==='leaves'||cat==='bush'||cat==='trunk')return;if(!bOK||(cat&&SKIN_TEX[skKey(cat)]))return;const id=Math.floor(b.x/32)+','+Math.floor(b.z/32);let c=M.get(id);if(!c)M.set(id,c={d:[],x0:1e9,x1:-1e9,z0:1e9,z1:-1e9});
     const hx=b.w*.6,hz=(b.l||b.w)*.6,ex=b.ry?Math.max(hx,hz):hx,ez=b.ry?Math.max(hx,hz):hz;c.x0=Math.min(c.x0,b.x-ex);c.x1=Math.max(c.x1,b.x+ex);c.z0=Math.min(c.z0,b.z-ez);c.z1=Math.max(c.z1,b.z+ez);
     const leaf=cat==='leaves'||cat==='bush',sx=b.w,sy=b.sz||b.h,sz=b.l,si=Math.sin(b.ry||0),co=Math.cos(b.ry||0);
     for(let q=0,n=leaf?270:36;q<n;q++){const v=leaf?fo+(q/6|0)*12+q%6:q,o=v*8,gr=leaf?1.12:1,px=cube[o]*sx*gr,py=cube[o+1]*sy*gr,pz=cube[o+2]*sz*gr;
@@ -1717,7 +1717,7 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
  scenery({x:cx,y:-.1,z:cz,w:320,h:.2,l:320,c:[.36,.55,.3]},'ground');
  drawBaked(cx,cz,cull);
 
-   for(let i=0,n=V.length;i<n;i++){const b=V[i];if(b._bk)continue;if((b.x-cx)*D[0]+(b.z-cz)*D[2]<-(b.w+b.l)*.5-8)continue;const cat=b.h===.02?'grass':(b.w===2.4&&b.h===2.2)?'leaves':'bush';const bc=cat==='grass'?cullG:cull;if(Math.abs(b.x-cx)>bc+b.w*.5||Math.abs(b.z-cz)>bc+b.l*.5)continue;FAR=Math.abs(b.x-cx)+Math.abs(b.z-cz)>(LOW?28:45);scenery(b,cat);FAR=false}
+   for(let i=0,n=V.length;i<n;i++){const b=V[i];if(b._bk)continue;if((b.x-cx)*D[0]+(b.z-cz)*D[2]<-(b.w+b.l)*.5-8)continue;const cat=b.h===.02?'grass':(b.w===2.4&&b.h===2.2)?'leaves':'bush';const bc=cat==='grass'?cullG:cull;if(Math.abs(b.x-cx)>bc+b.w*.5||Math.abs(b.z-cz)>bc+b.l*.5)continue;FAR=Math.abs(b.x-cx)+Math.abs(b.z-cz)>(LOW?48:65);scenery(b,cat);FAR=false}
 
    for(let i=0,n=W.length;i<n;i++){const b=W[i];if(!b.a&&!b._bk){if(i>3&&(b.x-cx)*D[0]+(b.z-cz)*D[2]<-(b.w+b.l)*.5-8)continue;if(Math.abs(b.x-cx)>cull+b.w*.5||Math.abs(b.z-cz)>cull+b.l*.5)continue;if(b.k==='furn'&&(Math.abs(b.x-cx)>42||Math.abs(b.z-cz)>42))continue;scenery(b,b.k?b.k:i<4?'mainwall':b.w===.5&&b.h===2.4?'trunk':Math.max(b.w,b.l)>=Math.min(b.w,b.l)*2.5?'wall':b.h>=.5?'block':null)}}
    const tm=performance.now()/1000,bob=.1*Math.sin(tm*3);
@@ -1816,7 +1816,7 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
   drawChar=smooth(drawChar);drawRider=smooth(drawRider);carDraw=smooth(carDraw);drawPet=smooth(drawPet);drawChute=smooth(drawChute);
   const _upd=upd;upd=function(dt){_upd(dt);if(!me)return;
    if(me.rd){const v=me.rd;if(me.dead>0||me.down||me.car||!v.dr){me.rd=null;return}me.x=v.x;me.z=v.z;me.y=v.y||0;me.vy=0}
-   else if(!mode&&!me.car&&me.dead<=0&&!me.down&&!me.dropPh&&!(me.liftT>Date.now()))for(const o of P){const v=o.car;if(o===me||!v||v.dr!==o||o.team!==me.team||o.dead>0||Math.abs(v.v||0)>10||(v.y||0)>1||Math.hypot(v.x-me.x,v.z-me.z)>4.5)continue;me.rd=v;toast('Riding with '+o.name+'. Tap CAR to get out');break}};
+   else if(!mode&&!me.car&&me.dead<=0&&!me.down&&!me.dropPh&&!(me.liftT>Date.now()))for(const o of P){const v=o.car||(o.net&&o._ci>=0?CARS[o._ci]:null);if(o===me||!v||v.dr!==o||o.team!==me.team||o.dead>0||Math.abs(v.v||0)>10||(v.y||0)>1||Math.hypot(v.x-me.x,v.z-me.z)>4.5)continue;me.rd=v;toast('Riding with '+o.name+'. Tap CAR to get out');break}};
   /* HUD extras */
   for(const k in WP){const w=WP[k];if(!w.melee&&/sniper|awm|awp|kar|m82|m24|svd|dmr|marks|barrett|scout/i.test(k+' '+w.n+' '+w.cat))w.sc=1}
   WP.fist=Object.assign({},WP[Object.keys(WP).find(k=>WP[k].melee)],{n:'Fists',d:18,rg:2,$:0});
@@ -2807,6 +2807,12 @@ if(A)A.onAuthStateChanged(u=>{const in_=u&&!u.isAnonymous;q('zout').hidden=!in_;
 q('zs').addEventListener('keydown',e=>e.stopPropagation());if(sessionStorage.getItem('zmode'))q('zs').style.display='none';
 q('zsw').onclick=()=>q('zs').style.display='flex';setInterval(()=>{const m=q('menu');q('zsw').style.display=m&&m.style.display!=='none'?'block':'none'},700);
 addEventListener('online',push);document.addEventListener('visibilitychange',()=>{if(document.hidden)push()})})();</script>
+<button id="zinst" type="button" style="display:none;position:fixed;right:8px;bottom:8px;z-index:100000;padding:9px 14px;border-radius:10px;border:0;background:#f59e0b;color:#111;font:700 13px system-ui">⬇ Install game</button>
+<script>(()=>{let p=null;const b=document.getElementById('zinst'),vis=i=>{const e=document.getElementById(i);return e&&getComputedStyle(e).display!=='none'};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e});
+setInterval(()=>{b.style.display=p&&(vis('menu')||vis('zs'))?'block':'none'},700);
+b.onclick=async()=>{if(!p)return;const q=p;p=null;b.style.display='none';q.prompt()};
+addEventListener('appinstalled',()=>{p=null})})();</script>
 </body>
 
 </html>
