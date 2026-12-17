@@ -7,6 +7,8 @@
 
 **Zorvane Rift** is a free-to-play, zero-install 3D third-person shooter and battle royale game built directly for modern web browsers. Powered by a custom, dependency-free WebGL engine and Firebase Realtime Database, it delivers fast-paced tactical combat across desktop and mobile devices in a single self-contained HTML5 package.
 
+**▶ [Play now](https://lord-999999.github.io/ZORVANE-RIFT/)**
+
 ---
 
 ## Key Features
@@ -39,8 +41,8 @@ Because Zorvane Rift is engineered as a standalone HTML5 application, no build t
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/zorvane-rift.git
-   cd zorvane-rift
+   git clone https://github.com/lord-999999/ZORVANE-RIFT.git
+   cd ZORVANE-RIFT
    ```
 2. **Run locally:**
    Open `Zorvane-Rift2.html` (or rename it to `index.html`) in any modern browser, or serve it via a local static server for PWA and pointer-lock support:
@@ -84,4 +86,4 @@ Because Zorvane Rift is engineered as a standalone HTML5 application, no build t
 
 ## Credits
 
-Created and published by **Alamin Opemipo Abisiga** (**PALMEGA**).
+Made by **Alamin Opemipo Abisiga** ([@lord-999999](https://github.com/lord-999999)) and **PALMEGA AI**.
