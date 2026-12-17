@@ -647,7 +647,7 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
    if(L>0&&t&&t.dead<=0){const headY=t.y+1.8*(t.cr?.72:1),hy=headY-c.y-1.6,m=norm([t.x-c.x,hy,t.z-c.z]),pullAmt=L>.3?Math.max(L,.85):L;shoot(c,norm([d[0]+(m[0]-d[0])*pullAmt,d[1]+(m[1]-d[1])*pullAmt,d[2]+(m[2]-d[2])*pullAmt]),L>.3?0:sp);if(L>.97){if(t.hp>0)dmg(t,c,9999,1,[t.x,headY,t.z]);pull={yaw:Math.atan2(t.x-c.x,t.z-c.z),pitch:Math.asin(hy/Math.hypot(t.x-c.x,hy,t.z-c.z)),t:.3}}}
    else shoot(c,d,sp)}
 
-  const EL=['bbuy','bf','bj','bg','bm','bn','bc','bb','bz','wp','bx','bt','bv','br'];
+  const EL=['bbuy','bf','bj','bg','bm','bn','bc','bb','bz','wp','bx','bt','bv','br','ffw'];
   const CH={bush:{n:'Ranger',col:[.2,.55,.25],pw:'bush',d:'Bush: takes 2% damage'},ghost:{n:'Specter',col:[.8,.86,.98],pw:'ghost',perk:'c_ghost',d:'Invisible to enemies'},pyro:{n:'Pyro',col:[.9,.3,.15],pw:'aura',perk:'c_pyro',d:'Damage aura around you'},bolt:{n:'Bolt',col:[.95,.85,.2],pw:'speed',perk:'c_bolt',d:'Super speed'},omega:{n:'Omega',col:[.35,.15,.7],pw:'omega',perk:'x_omega',d:'Speed + aura + half damage'}};
   const hid=(o,c)=>o.bush>0&&(o.pk=='ghost'||(o.pk=='bush'&&c.sees!==o));
   const SF=()=>1+SAVE.s3/100*.9;
@@ -2020,6 +2020,15 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
   $('imps').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);if(typeof j!='object'||j===null)throw 0;Object.assign(SAVE,j);save();syncGlooPerks();loadSavedSkins();upc();setUI();lobby();updateSummaryLabels();if(typeof onLocalProfileChanged==='function')onLocalProfileChanged();$('svi').textContent='Save imported — rank, coins, perks and settings restored.'}catch(x){$('svi').textContent='That file is not a valid save.'}e.target.value=''})};
   $('edl').onclick=()=>{edit=true;$('set').style.display='none';$('menu').style.display='none';document.body.classList.add('t','ed');$('edb').style.display='flex';$('wp').innerHTML='<div class="sl on"><b>1 SMG</b> 40<i style="background:#f2cc33"></i></div>';wsig=''};
   function edEnd(){edit=false;document.body.classList.remove('ed');if(!touch)document.body.classList.remove('t');$('edb').style.display='none';$('menu').style.display='flex';$('set').style.display='flex'}
+  /* layout editor: weapons bar placeholder + draggable mini map box */
+  const mmh=document.createElement('div');mmh.id='mmh';mmh.textContent='MINI MAP';mmh.style.cssText='position:fixed;z-index:60;display:none;align-items:center;justify-content:center;border:2px dashed #ffd34d;background:#0008;color:#fff;font:700 12px system-ui;touch-action:none';document.body.appendChild(mmh);
+  const mmPos=()=>{const m=SAVE.mm=SAVE.mm||{x:10,y:40,s:100},z=116*m.s/100;mmh.style.left=m.x+'px';mmh.style.top=m.y+'px';mmh.style.width=mmh.style.height=z+'px'};
+  {let d=null;mmh.onpointerdown=ev=>{ev.preventDefault();selE='mm';mmPos();$('szr').value=SAVE.mm.s;d={x:ev.clientX-SAVE.mm.x,y:ev.clientY-SAVE.mm.y};mmh.setPointerCapture(ev.pointerId)};
+   mmh.onpointermove=ev=>{if(!d)return;SAVE.mm.x=Math.round(Math.max(0,Math.min(innerWidth-mmh.offsetWidth,ev.clientX-d.x)));SAVE.mm.y=Math.round(Math.max(0,Math.min(innerHeight-mmh.offsetHeight,ev.clientY-d.y)));mmPos()};
+   mmh.onpointerup=mmh.onpointercancel=()=>{if(d){d=null;save()}}}
+  $('edl').addEventListener('click',()=>{selE='';mmPos();mmh.style.display='flex';ffw.style.touchAction='none';ffw.innerHTML='<div class="fs on"><b>SMG</b><span>40</span></div><div class="fs"><b>Pistol</b><span>12</span></div><div class="fs empty">empty</div><div class="fs empty">empty</div>';fsig='';ffw.dataset.paint=''});
+  $('edd').addEventListener('click',()=>{mmh.style.display='none';ffw.style.touchAction=''});
+  $('edr').addEventListener('click',()=>{SAVE.mm={x:10,y:40,s:100};mmPos();save()});
   $('edd').onclick=edEnd;
   $('edr').onclick=()=>{SAVE.lay={};SAVE.sz={};save();EL.forEach(id=>{const e=$(id);e.style.transform='';e.style.left=e.style.top=e.style.right=e.style.bottom=''})};
   EL.forEach(id=>{const e=$(id);let d=null;
@@ -2035,7 +2044,7 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
    if(SAVE.coins<q.p)return shop('not enough coins');SAVE.coins-=q.p;p[q.id]=1;if(eq)pick();save();upc();lobby();updateSummaryLabels();if(typeof onLocalProfileChanged==='function')onLocalProfileChanged();shop('bought!')};
   $('bst').onclick=()=>{shop();$('store').style.display='flex'};$('stx').onclick=()=>{$('store').style.display='none'};
   $('s3').oninput=e=>{SAVE.s3=+e.target.value;$('v3').textContent=SAVE.s3;save()};
-  $('szr').oninput=e=>{if(selE){SAVE.sz[selE]=e.target.value/100;lay();save()}};
+  $('szr').oninput=e=>{if(selE==='mm'){SAVE.mm.s=Math.max(60,Math.min(180,+e.target.value));mmPos();save()}else if(selE){SAVE.sz[selE]=e.target.value/100;lay();save()}};
   $('rb').onclick=respawnBtn;
 
   const LC=[['C','Character'],['P','Pet'],['G','Gun aura'],['A','Power aura'],['O','Outfit'],['M','Helmet'],['T','Trousers'],['B','Body'],['R','Cape'],['K','Chest'],['F','Boots'],['L','Gel wall skin'],['Y','Melee']];
