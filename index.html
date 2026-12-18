@@ -116,7 +116,12 @@
   canvas{position:fixed;inset:0;width:100%;height:100%}
   #hud{position:fixed;inset:0;pointer-events:none}
   #sc{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:rgba(10,16,32,.9);border:1px solid rgba(255,255,255,.18);padding:6px 16px;border-radius:99px;font-size:14px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.35)}
-  #feed{position:absolute;top:152px;left:12px;font-size:12px;line-height:1.55;text-shadow:0 1px 3px #000}
+    #feed{position:absolute;top:152px;left:12px;display:flex;flex-direction:column;gap:4px;font-size:11px;line-height:1.35;text-shadow:0 1px 2px #000;pointer-events:none}
+  .kf-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:6px;background:rgba(8,14,26,.86);border-left:3px solid #ffc800;box-shadow:0 2px 8px rgba(0,0,0,.45);width:fit-content}
+  .kf-pill.me{background:rgba(66,48,12,.92);border-left-color:#fde047}
+  .kf-b{color:#60a5fa;font-weight:800}.kf-r{color:#fb923c;font-weight:800}.kf-w{color:#e2e8f0;font-weight:700}
+  #net-ping{display:none;margin-left:8px;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:900;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25)}
+
       #x{--gap:4px;--xc:#fff;position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;pointer-events:none}
   #x i{position:absolute;background:var(--xc);box-shadow:0 0 2px #000;transition:transform .06s ease-out,width .06s ease-out,height .06s ease-out}
   #x .xt{left:21px;top:14px;width:2px;height:6px;transform:translateY(calc(-1 * var(--gap)))}
@@ -391,7 +396,9 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
   <div id="scp"></div>
   <div id="wp"></div>
   <div id="hv"></div>
-  <div id="sc"></div>
+    <div id="sc"></div>
+  <div id="net-ping" style="position:absolute;top:12px;right:54px;z-index:20"></div>
+
   <div id="tdm-board">
  <span class="tm-blue" id="tb-blue">🔵 Alive 4 · Down 0</span>
  <span>|</span>
@@ -533,7 +540,9 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
       <div id="coins"></div>
    <div id="rank" style="font-size:12px;opacity:.9"></div>
       <div id="career-stats" style="font-size:11px;color:#cbd5e1"></div>
+      <div id="daily-streak" class="g" style="width:100%;gap:5px;margin-top:4px"></div>
    <div id="bounties" class="g" style="width:100%;gap:6px;margin-top:2px"></div>
+
 
 
    <div class="g" id="chr"></div>
@@ -1415,7 +1424,15 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
    }
    if(!w.melee)s.a--;c.cd=w.r;c.fl=.05;c.sh=.35;snd(w.f,w.melee?.1:.07,.07*Math.min(1,10/(1+Math.hypot(c.x-me.x,c.z-me.z))),w.melee?'sawtooth':'square')}
 
-    function dmg(t,a,n,hd,pt){if(CAGE||t.dead>0||t.dropPh===1||over||(t.isP&&kind[0]=='t'))return;if(t.isP&&t.bush>0)n*=t.pk=='bush'?CFG.bushDmg:t.pk=='omega'?.5:1;
+      function pushKillFeed(a,t,wName,hd){
+   const kCls=mode?'kf-w':(a.team===0?'kf-b':'kf-r');
+   const vCls=mode?'kf-w':(t.team===0?'kf-b':'kf-r');
+   const mine=(a.isP||t.isP)?' me':'';
+   const html='<span class="kf-pill'+mine+'"><span class="'+kCls+'">'+esc(a.name)+'</span><span>🔫 '+(wName||'Eliminated')+(hd?' 💀':'')+'</span><span class="'+vCls+'">'+esc(t.name)+'</span></span>';
+   feed.push({s:html,html:1,t:5.5});if(feed.length>4)feed.shift();
+  }
+  function dmg(t,a,n,hd,pt){if(CAGE||t.dead>0||t.dropPh===1||over||(t.isP&&kind[0]=='t'))return;if(t.isP&&t.bush>0)n*=t.pk=='bush'?CFG.bushDmg:t.pk=='omega'?.5:1;
+
    if(hd&&t.helm>0&&t.hhp>0){const red=[0,.28,.40,.52][t.helm]||0,ab=Math.min(t.hhp,n*red);t.hhp-=ab;n-=ab;if(t.hhp<=0)t.helm=0}
    else if(!hd&&t.vest>0&&t.vhp>0){const red=[0,.25,.38,.50][t.vest]||0,ab=Math.min(t.vhp,n*red);t.vhp-=ab;n-=ab;if(t.vhp<=0)t.vest=0}
    n=Math.round(n);
@@ -1424,7 +1441,10 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
    if(t.net){if(a.isP&&a!==t){hm=.2;snd(hd?1150:900,.06,.07,'sine');DN.push({p:pt||[t.x,t.y+1.8,t.z],n,hd,t:.9});netReportDmg(t,a,n,hd)}return}
    if(t.down){t.dhp-=n;if(a.isP&&a!==t){hm=.2;snd(hd?1150:900,.06,.07,'sine');DN.push({p:pt||[t.x,t.y+1.8,t.z],n,hd,t:.9})}
                     if(t.dhp<=0){t.down=0;t.dhp=0;t.dropPh=0;const isRnd=(kind=='dm'||kind=='duel');t.dead=SURV()?(t.rs>=1||t.isP?1e9:3):isRnd?1e9:kind[0]=='t'?10:3;if(SURV()&&t.rs>=1)t.out=1;t.deaths++;if(t.isP&&a&&a!==t){const wN=(a.inv&&a.inv[a.cur]&&WP[a.inv[a.cur].k])?WP[a.inv[a.cur].k].n:'Weapon';$('kr-who').textContent=a.name;$('kr-det').textContent='🔫 '+wN+(hd?' (💀 Headshot)':'')+' · ❤️ '+Math.max(1,Math.round(a.hp))+' HP left';$('killrecap').style.display='block';krTimer=5}if(a!==t){a.kills++;a.rkills=(a.rkills||0)+1;if(a.cash!=null)a.cash+=300;if(mode&&!isRnd)sc[a.i]++;else if(!isRnd)sc[a.team]++;loot(t,a);if(a.isP)triggerStreak(hd,t.name)}
-  feed.push({s:a.name+' ▸ '+t.name,t:5});if(feed.length>4)feed.shift();if(t.isP&&a.net&&typeof netKill==='function')netKill(t,a);if(!isRnd&&Math.max(...sc)>=goal)fin()}return}
+    const _wKill=(a&&a.inv&&a.inv[a.cur]&&WP[a.inv[a.cur].k])?WP[a.inv[a.cur].k].n:'Eliminated';
+  if(a&&a!==t)pushKillFeed(a,t,_wKill,hd);else{feed.push({s:'☠️ '+esc(t.name)+' was eliminated',t:5});if(feed.length>4)feed.shift()}
+  if(t.isP&&a.net&&typeof netKill==='function')netKill(t,a);if(!isRnd&&Math.max(...sc)>=goal)fin()}return}
+
 
 
    if(a&&a!==t)a.rdmg=(a.rdmg||0)+Math.min(t.hp,n);
@@ -1531,7 +1551,34 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
    const badge=s.w>=25?'👑 Arena Legend':s.hs>=30?'🎯 Headhunter':s.k>=100?'⚔️ Veteran':s.m>=5?'🛡️ Mercenary':'🌱 Rookie';
    el.innerHTML='<b style="color:#ffc800">'+badge+'</b> · Kills: <b>'+s.k+'</b> · Wins: <b>'+s.w+'</b> · Headshots: <b>'+s.hs+'</b> · K/D: <b>'+kd+'</b> · Best Streak: <b>'+s.bs+'x</b>';
   }
-  const upc=()=>{$('coins').textContent='🪙 '+SAVE.coins+' coins';$('rank').textContent='🎖 Team Deathmatch: '+rt('rpD')+'  ·  Free-for-all: '+rt('rpF');renderCareer();renderBounties();if(typeof updateSummaryLabels==='function')updateSummaryLabels()};
+   const DAILY_REWARDS=[150,250,350,500,650,850,0];
+  function renderDailyStreak(){
+   const box=$('daily-streak');if(!box)return;
+   const today=new Date().toISOString().slice(0,10);
+   const st=SAVE.loginStreak=SAVE.loginStreak||{day:0,last:''};
+   const claimedToday=st.last===today;
+   const curDay=claimedToday?st.day:((st.day%7)+1);
+   box.innerHTML=DAILY_REWARDS.map((rw,i)=>{
+    const d=i+1,done=d<curDay||(d===curDay&&claimedToday),ready=d===curDay&&!claimedToday;
+    const lbl=d===7?'🎁 Mystery Skin/Pet':'+'+rw+' 🪙';
+    return'<button class="o'+(ready?' on':'')+'" data-dclaim="'+d+'" style="font-size:10px;padding:5px 8px;'+(done?'opacity:.55':'')+'">'+(done?'✅ ':'📅 ')+'Day '+d+'<br><small style="color:#fde047">'+(ready?'CLAIM':lbl)+'</small></button>';
+   }).join('');
+  }
+  if($('daily-streak'))$('daily-streak').onclick=e=>{
+   const btn=e.target.closest('[data-dclaim]');if(!btn)return;
+   const today=new Date().toISOString().slice(0,10);
+   const st=SAVE.loginStreak=SAVE.loginStreak||{day:0,last:''};
+   if(st.last===today)return;
+   const nextDay=(st.day%7)+1;
+   if(+btn.dataset.dclaim!==nextDay)return;
+   st.day=nextDay;st.last=today;
+   let msg='';
+   if(nextDay===7){const g=gift();if(g){msg='Day 7 Mystery Reward'+g}else{SAVE.coins+=1500;msg='Day 7 Bonus: +1500 🪙'}}
+   else{const rw=DAILY_REWARDS[nextDay-1];SAVE.coins+=rw;msg='Day '+nextDay+' Login Bonus: +'+rw+' 🪙'}
+   save();snd(880,.25,.12,'sine');toast(msg);upc();
+  };
+  const upc=()=>{$('coins').textContent='🪙 '+SAVE.coins+' coins';$('rank').textContent='🎖 Team Deathmatch: '+rt('rpD')+'  ·  Free-for-all: '+rt('rpF');renderCareer();renderDailyStreak();renderBounties();if(typeof updateSummaryLabels==='function')updateSummaryLabels()};
+
 
 
 
@@ -2184,8 +2231,9 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
     }else if(_hTb!=='off'){_hTb='off';tbEl.style.display='none'}
    }
 
-   const fdTxt=feed.map(f=>f.s).join('<br>');
+      const fdTxt=feed.map(f=>f.html?f.s:'<span class="kf-pill">'+f.s+'</span>').join('');
    if(fdTxt!==_hFeed){_hFeed=fdTxt;$('feed').innerHTML=fdTxt}
+
       const hpPct=Math.max(0,Math.min(100,me.down?(me.dhp/30*100):(me.hp/Math.max(1,CFG.hp)*100)));
    const hpW=hpPct.toFixed(1)+'%';
    if(hpW!==_hHpW){_hHpW=hpW;$('hpb').style.width=hpW}
@@ -2735,7 +2783,8 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
   let lobbyMembers = {};                 /* guest: uid -> {name, meta} */
   let presenceSnapshot = {};
   let matchActive = false, curMid = null, lastMid = null;
-  let uidIdx = {}, netBuf = {}, lastSeenNet = {}, netT = 0, dropN = 0, matchGoT = 0;
+   let uidIdx = {}, netBuf = {}, lastSeenNet = {}, netT = 0, dropN = 0, matchGoT = 0, pingMs = 0, _pingT = 0;
+
   let roomL = [], cdTimer = null, _lastPres = 0;
 
   const srvNow = () => Date.now() + svOff;
@@ -3272,8 +3321,22 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
     }
   }
 
-  function netTick(dt){
-    if(!NETC || !matchActive || !P || !me) return;
+    function netTick(dt){
+    const pgEl = $('net-ping');
+    if(!NETC || !matchActive || !P || !me){ if(pgEl) pgEl.style.display = 'none'; return; }
+    _pingT += dt;
+    if(_pingT >= 3 && db && fbConnected && roomHost){
+      _pingT = 0;
+      const t0 = performance.now();
+      db.ref('rooms/' + roomHost + '/ping/' + myUid).set(Date.now()).then(() => {
+        pingMs = Math.max(1, Math.round(performance.now() - t0));
+        if(pgEl){
+          pgEl.style.display = 'block';
+          pgEl.textContent = '📶 ' + pingMs + ' ms';
+          pgEl.style.color = pingMs < 90 ? '#4ade80' : pingMs < 180 ? '#facc15' : '#f87171';
+        }
+      }).catch(()=>{});
+    }
     const el = (srvNow() - NETC.at) / 1000;
     if(el < 0) return;
     tleft = NETC.dur - el;
@@ -3282,6 +3345,7 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
     netT += dt;
     if(netT >= .09){ netT = 0; sendPos(); }
   }
+
 
   function netNetHealthTick(dt){
     if(matchActive && over) endNetMatch();
