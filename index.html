@@ -951,7 +951,8 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
   const LOW=touch&&((navigator.deviceMemory||4)<=4||(navigator.hardwareConcurrency||8)<=4);
   function rs(){const d=devicePixelRatio||1,cap=Math.min(d,LOW?1.5:2.5),r=Math.max(Math.min(d,1.4),cap*_dynScale),odpr=Math.min(d,LOW?1.4:2.5);cv.width=Math.max(1,innerWidth*r|0);cv.height=Math.max(1,innerHeight*r|0);gl.viewport(0,0,cv.width,cv.height);const oc=$('o');oc.style.width='100%';oc.style.height='100%';oc.width=Math.max(1,innerWidth*odpr|0);oc.height=Math.max(1,innerHeight*odpr|0)}
     function ori(){port=touch&&innerHeight>innerWidth;$('rot').style.display=port?'flex':'none';if(port)for(const k in keys)keys[k]=0}
-  addEventListener('resize',()=>{rs();ori()});addEventListener('orientationchange',()=>setTimeout(()=>{rs();ori()},200));rs();ori();
+   addEventListener('resize',()=>{rs();ori();if(typeof lay==='function')lay()});addEventListener('orientationchange',()=>setTimeout(()=>{rs();ori();if(typeof lay==='function')lay()},200));rs();ori();
+
   function snd(f,d,v,ty){if(!AC||SAVE.muted)return;const vol=(SAVE.vol!=null?SAVE.vol:100)/100;if(vol<=0)return;const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=ty||'square';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(40,t+d);g.gain.setValueAtTime(v*vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(t+d)}
 
 
@@ -2039,15 +2040,11 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
   for(const k in WP){const w=WP[k];if(!w.melee&&/sniper|awm|awp|kar|m82|m24|svd|dmr|marks|barrett|scout/i.test(k+' '+w.n+' '+w.cat))w.sc=1}
   WP.fist=Object.assign({},WP[Object.keys(WP).find(k=>WP[k].melee)],{n:'Fists',d:18,rg:2,$:0});
   const ffw=document.createElement('div');ffw.id='ffw';$('wp').parentNode.appendChild(ffw);let fsig='';
-  ffw.onpointerdown=e=>{const el=e.target.closest('[data-k]');if(el&&e.pointerType==='mouse')keys[el.dataset.k]=1};
-  function hudX(){
+    function hudX(){
    for(const [id,icon,n] of [['bg','🧱',me.gl],['bm','✚',me.med]]){const h=icon+'<small>'+(n|0)+'</small>';if($(id).dataset.h!==h){$(id).dataset.h=h;$(id).innerHTML=h}}
    $('bbuy').style.display=(kind=='dm'||kind=='duel')&&!over?'':'none';
-   const o=[me.cur,...me.inv.map((_,i)=>i).filter(i=>i!==me.cur)],fist=!me.inv.some(s=>WP[s.k].melee);
-   let h='';for(let n=0;n<4;n++){const i=o[n],s=me.inv[i];
-    if(s){const w=WP[s.k];h+='<div class="fs'+(n?'':' on')+'" data-k="W'+i+'"><b>'+w.n+'</b><span>'+(w.melee?'':s.a)+'</span></div>'}
-    else h+=fist&&n==3?'<div class="fs" data-k="FIST"><b>👊 Fists</b></div>':'<div class="fs empty">empty</div>'}
-   if(h!==fsig){fsig=h;ffw.innerHTML=h}}
+  }
+
   const _u2=upd;upd=function(dt){
    if(me&&keys.O){keys.O=0;openCsShop(!csOpen)}
    if(me&&keys.FIST){keys.FIST=0;if(!me.inv.some(s=>WP[s.k].melee)){me.inv.push({k:'fist',l:me.inv[me.cur].l,a:1});me.cur=me.inv.length-1;me.rl=0}}
@@ -2072,7 +2069,8 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
   cv.addEventListener('click',()=>{if(run()&&!touch&&!document.pointerLockElement)cv.requestPointerLock()});
   document.addEventListener('pointerlockchange',()=>{if(!document.pointerLockElement&&!touch&&run()&&!csOpen&&performance.now()>lockIgn){paused=true;menu(1)}});
   function knob(x,y,on){$('jr').style.display=$('jk').style.display=on?'block':'none';if(on){$('jr').style.left=x+'px';$('jr').style.top=y+'px';$('jk').style.left=x+'px';$('jk').style.top=y+'px'}}
-  addEventListener('touchstart',e=>{if(!run()||csOpen||(me&&me.dead>0&&(kind=='dm'||kind=='ffat')))return;e.preventDefault();for(const t of e.changedTouches){
+    addEventListener('touchstart',e=>{if(!run()||csOpen||(me&&me.dead>0&&(kind=='dm'||kind=='ffat')))return;if(e.target&&e.target.closest&&e.target.closest('#ffw'))return;e.preventDefault();for(const t of e.changedTouches){
+
    /* PERF: document.elementFromPoint() forces a synchronous full-page layout recalc —
       right at the instant of touch, which is exactly the delay being felt. t.target is
       already resolved by the browser's own hit-test when it dispatched the event, so
@@ -2225,7 +2223,8 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
   $('nm').addEventListener('input',()=>{SAVE.name=($('nm').value.trim()||'You').slice(0,14);save();if(typeof onLocalProfileChanged==='function')onLocalProfileChanged()});
   upc();updateSummaryLabels();
 
-  function lay(){const L=SAVE.lay||{},Z=SAVE.sz||{};for(const id of EL){const e=$(id);if(L[id]){e.style.left=L[id][0]+'px';e.style.top=L[id][1]+'px';e.style.right=e.style.bottom='auto'}e.style.transformOrigin=L[id]?'0 0':'50% 50%';e.style.transform=Z[id]?'scale('+Z[id]+')':''}}
+   function lay(){const L=SAVE.lay||{},Z=SAVE.sz||{};for(const id of EL){const e=$(id);if(!e)continue;if(L[id]){const maxX=Math.max(0,innerWidth-(e.offsetWidth||112)),maxY=Math.max(0,innerHeight-(e.offsetHeight||60));e.style.left=Math.min(maxX,Math.max(0,L[id][0]))+'px';e.style.top=Math.min(maxY,Math.max(0,L[id][1]))+'px';e.style.right=e.style.bottom='auto'}e.style.transformOrigin=L[id]?'0 0':'50% 50%';e.style.transform=Z[id]?'scale('+Z[id]+')':''}}
+
   lay();
   function setUI(){$('s1').value=SAVE.s1;$('s2').value=SAVE.s2;$('s3').value=SAVE.s3;$('v3').textContent=SAVE.s3;$('v1').textContent=SAVE.s1;$('v2').textContent=SAVE.s2;
    SAVE.mm=SAVE.mm||{x:10,y:40,s:100};$('mms').value=SAVE.mm.s;$('mmx').value=SAVE.mm.x;$('mmy').value=SAVE.mm.y;$('vmms').textContent=SAVE.mm.s+'%';$('vmmx').textContent=SAVE.mm.x;$('vmmy').textContent=SAVE.mm.y;
@@ -3070,7 +3069,8 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
     #bm:after{content:'🩹';font-size:24px}
     #bg small,#bm small{position:absolute;right:2px;bottom:1px;min-width:17px;height:17px;padding:1px 4px;border-radius:9px;background:#101827;color:#ffe16a;border:1px solid #fff9;font-size:10px;font-weight:900;line-height:14px;text-align:center}
     #bbuy{font-size:12px!important}
-    @media(max-width:700px){#ffw{right:6px;top:40px;width:112px;gap:4px}#ffw .fs{min-height:30px;padding:4px 6px;font-size:10px}#ffw .fs.on{min-height:38px}}
+        @media(max-width:950px){#ffw{right:52px;top:8px;width:124px;gap:3px;z-index:24}#ffw .fs{min-height:24px;padding:2px 6px;font-size:10px}#ffw .fs.on{min-height:30px}}
+
     canvas{image-rendering:auto}
    `;
    document.head.appendChild(style);
