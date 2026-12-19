@@ -307,7 +307,9 @@
   body.light .sq-pill{background:rgba(255,255,255,.92);color:#0f172a}
   body.light .stage-badge{background:rgba(255,255,255,.88);color:#0f172a;border-color:#94a3b8}
   body.light .mplist .mp-entry{background:#e2e8f0;color:#0f172a}
- </style>
+ 
+  .b.ctxh{display:none!important}body.ed .b.ctxh{display:flex!important}
+</style>
 <style id="zv-style">
 #menu{background:radial-gradient(ellipse at 15% 0%,rgba(255,120,20,.28),transparent 45%),radial-gradient(ellipse at 90% 10%,rgba(255,200,0,.14),transparent 40%),linear-gradient(180deg,#14100c,#0a0a10 70%);scroll-behavior:smooth}
 #zv-top{position:sticky;top:-16px;z-index:5;width:min(860px,96vw);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-top:-6px;background:rgba(14,11,8,.92);backdrop-filter:blur(8px);border-bottom:2px solid #ff9a1a;border-radius:0 0 16px 16px;text-align:left}
@@ -447,7 +449,7 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
    <div class="b" id="bz" data-k="Z">SCOPE</div>
    <div class="b" id="pb" data-k="P">❚❚</div>
    <div class="b" id="bx" data-k="X">DROP</div>
-   <div class="b" id="bt" data-k="T">TEAM</div>
+   <div class="b" id="bt" data-k="T">💬<br>CHAT</div>
    <div class="b" id="bv" data-k="E">CAR</div>
    <div class="b" id="br" data-k="RUN">RUN</div>
   </div>
@@ -579,7 +581,7 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
    <section><h2>FAQ</h2><details open><summary>Is Zorvane Rift free?</summary><p>Yes, it is completely free to play in any modern browser.</p></details><details><summary>Do I need to install anything?</summary><p>No. Press PLAY and the game starts instantly.</p></details><details><summary>Can I play with friends?</summary><p>Yes. Use the online lobby to invite players and start a match together.</p></details></section>
    <footer>© Zorvane Rift · An independent browser game by PALMEGA</footer>
   </main>
-    <div id="hlp">WASD move · Mouse aim · Click fire · Space jump (hold at a container to climb, or hold while driving a jet to climb) · Shift sprint · F auto-run · Q gloo wall · H medkit (heals a nearby teammate first) · G throw grenade (K toggles Frag / Smoke) · C crouch · B character power · X drop weapon · E enter/exit vehicle · M big map (tap minimap on phone) · T/Y/U/I team messages · 1-5 pick weapon · Z or right-click sniper scope · R reload.<br>Phone: left thumb moves, drag the right side to aim. Your gloo walls block enemy bullets but not yours. Massive map vehicles: cars/trucks/vans seat a squad, motorbikes are solo, and jets fly.</div>
+    <div id="hlp">WASD move · Mouse aim · Click fire · Space jump (hold at a container to climb, or hold while driving a jet to climb) · Shift sprint · F auto-run (in a vehicle: turn your view to steer) · ↑ throttle · ↓ brake · Q gloo wall · H medkit (heals a nearby teammate first) · G throw grenade (K toggles Frag / Smoke) · C crouch · B character power · X drop weapon · E enter/exit vehicle · M big map (tap minimap on phone) · T/Y/U/I team messages · 1-5 pick weapon · Z or right-click sniper scope · R reload.<br>Phone: left thumb moves, drag the right side to aim. Your gel walls block enemy bullets but you can shoot through them (shots through your own wall do 25% less damage). Max 2 walls at once, 3s cooldown, and walls break faster. Massive map vehicles: cars/trucks/vans seat a squad, motorbikes are solo, and jets fly.</div>
 
  </div>
  <div class="ov" id="set">
@@ -594,6 +596,7 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
     <div class="g">Difficulty <button class="o" data-g="d" data-v="0">Easy</button><button class="o" data-g="d" data-v="1">Normal</button><button class="o" data-g="d" data-v="2">Hard</button></div>
   <div class="g">Graphics Quality <button class="o" data-gfx="0">Low (Fast)</button><button class="o on" data-gfx="1">Medium</button><button class="o" data-gfx="2">High (Sharp)</button></div>
     <div class="g">Auto-Loot Weapons <button class="o on" id="b-autoloot" type="button">ON</button></div>
+    <div class="g">Driving Controls (mobile) <button class="o" id="b-drvctl" type="button">Joystick</button></div>
   <div class="g">Master Volume <input type="range" id="vol" min="0" max="100" value="100"><b id="vvol">100%</b> <button class="o" id="bmute" type="button" style="padding:4px 10px;font-size:11px">🔊 Mute</button></div>
   <div class="g">Crosshair Color <button class="o on" data-xh="#ffffff">White</button><button class="o" data-xh="#4ade80">Neon</button><button class="o" data-xh="#22d3ee">Cyan</button><button class="o" data-xh="#facc15">Gold</button><button class="o" data-xh="#f43f5e">Red</button></div>
   <div class="g">Arena Sky <button class="o on" data-sky="0">☀️ Day</button><button class="o" data-sky="1">🌅 Sunset</button><button class="o" data-sky="2">🌙 Night Ops</button></div>
@@ -670,7 +673,7 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
   if(touch)document.body.className='t';
 
   /* ===== EDIT ME: player stats, power, inventory, gloo walls, medkits, coins ===== */
-  const CFG={hp:100,meds:2,gloos:3,heal:70,healTime:1.3,glooHp:300,glooLife:12,glooRegen:10,
+  const CFG={hp:100,meds:2,gloos:3,heal:70,healTime:1.3,glooHp:220,glooLife:12,glooMax:2,glooCd:3,glooThru:.75,glooRegen:10,
    bushTime:30,bushCd:75,bushDmg:.02,crouchSpeed:.5,crouchSeen:.5,headX:2,dmgX:1,reload:1.4,mag:1,pick:1.3,auraR:6,auraDps:15,speed:5.6,sprint:8,
    coinsWin:50,coinsFFA:120,coinsKill:10};
 
@@ -740,7 +743,7 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
   const save=()=>{try{_lsSet(SKEY,JSON.stringify(SAVE));window.zCloud&&zCloud()}catch(e){}};
   const BASE={...CFG};if(SAVE.rp&&!SAVE.rpD&&!SAVE.rpF)SAVE.rpD=SAVE.rpF=SAVE.rp;SAVE.pend=SAVE.pend||[];
 
-    const ACTS=[['KeyW','KeyW','Move forward'],['KeyS','KeyS','Move back'],['KeyA','KeyA','Move left'],['KeyD','KeyD','Move right'],['J','Space','Jump'],['ShiftLeft','ShiftLeft','Sprint'],['G','KeyQ','Gloo wall'],['M','KeyH','Medkit'],['N','KeyG','Throw grenade'],['NT','KeyK','Toggle frag / smoke'],['C','KeyC','Crouch'],['B','KeyB','Character power'],['Z','KeyZ','Scope'],['MP','KeyM','Big map'],['R','KeyR','Reload'],['X','KeyX','Drop weapon'],['E','KeyE','Enter / exit vehicle'],['RUN','KeyF','Auto-run on/off'],['V','KeyV','Respawn (free-for-all)'],['T','KeyT','Team message menu'],['Y','KeyY','Team: come to me'],['U','KeyU','Team: heal me'],['I','KeyI','Team: I will heal you']];
+    const ACTS=[['KeyW','KeyW','Move forward'],['KeyS','KeyS','Move back'],['KeyA','KeyA','Move left'],['KeyD','KeyD','Move right'],['J','Space','Jump'],['ShiftLeft','ShiftLeft','Sprint'],['G','KeyQ','Gloo wall'],['M','KeyH','Medkit'],['N','KeyG','Throw grenade'],['NT','KeyK','Toggle frag / smoke'],['C','KeyC','Crouch'],['B','KeyB','Character power'],['Z','KeyZ','Scope'],['MP','KeyM','Big map'],['R','KeyR','Reload'],['X','KeyX','Drop weapon'],['E','KeyE','Enter / exit vehicle'],['RUN','KeyF','Auto-run on/off'],['THR','ArrowUp','Throttle (vehicle)'],['BRK','ArrowDown','Brake (vehicle)'],['V','KeyV','Respawn (free-for-all)'],['T','KeyT','Team message menu'],['Y','KeyY','Team: come to me'],['U','KeyU','Team: heal me'],['I','KeyI','Team: I will heal you']];
 
   const KINDS=['dm','ffa','ffat','duel','ts','tm'];
   const SURV=()=>kind=='ffa'||kind=='ffat';
@@ -820,12 +823,688 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
   const CD_TRUCK=[[0,.4,-3.05,1.95,.25,.2,[.1,.1,.12]],[0,.5,-.25,1.9,.5,5.5,'b'],[0,.9,-2.9,1.85,.8,.2,'b'],[-1,.85,-1.55,.3,.7,2.5,'b'],[1,.85,-1.55,.3,.7,2.5,'b'],[0,1.3,.5,1.6,.8,1.6,'b'],[-.81,1.3,.5,.04,.55,1.3,[.15,.18,.22]],[.81,1.3,.5,.04,.55,1.3,[.15,.18,.22]],[0,1.25,1.375,1.5,.55,.15,[.65,.85,.95]],[0,1.3,-.25,1.4,.5,.1,[.5,.75,.9]],[0,.85,2.05,1.7,.5,1.3,'b'],[0,.8,2.725,1.6,.5,.15,[.12,.12,.14]],[0,.4,2.85,1.95,.25,.2,[.1,.1,.12]],[-.65,.8,2.8,.35,.18,.1,[1,.95,.6]],[.65,.8,2.8,.35,.18,.1,[1,.95,.6]],[-.7,.9,-2.95,.3,.18,.08,[.9,.1,.1]],[.7,.9,-2.95,.3,.18,.08,[.9,.1,.1]],[-.95,1.35,1.1,.15,.15,.3,[.1,.1,.12]],[.95,1.35,1.1,.15,.15,.3,[.1,.1,.12]],[-1.4,1.55,-.5,.12,.6,.12,[.12,.12,.14]],[1.4,1.55,-.5,.12,.6,.12,[.12,.12,.14]],[0,1.85,-.5,1.5,.12,.15,[.12,.12,.14]],[-1.05,.78,1.9,.55,.3,1,[.08,.08,.1]],[1.05,.78,1.9,.55,.3,1,[.08,.08,.1]],[1.05,.3,-3.05,.15,.15,.3,[.1,.1,.12]],[-1.15,.42,1.9,.42,.78,.78,[.05,.05,.06]],[-1.2,.42,1.9,.12,.34,.34,[.8,.8,.85]],[1.15,.42,1.9,.42,.78,.78,[.05,.05,.06]],[1.2,.42,1.9,.12,.34,.34,[.8,.8,.85]],[-1.15,.42,-1.6,.42,.78,.78,[.05,.05,.06]],[-1.2,.42,-1.6,.12,.34,.34,[.8,.8,.85]],[1.15,.42,-1.6,.42,.78,.78,[.05,.05,.06]],[1.2,.42,-1.6,.12,.34,.34,[.8,.8,.85]]];
   const CD_BIKE=[[0,.42,1.08,.18,.62,.62,[.06,.06,.07]],[0,.42,1.08,.2,.26,.26,[.78,.8,.85]],[0,.42,-1.02,.22,.62,.62,[.06,.06,.07]],[0,.42,-1.02,.24,.26,.26,[.78,.8,.85]],[-.11,.74,.74,.05,.72,.08,[.75,.78,.82]],[.11,.74,.74,.05,.72,.08,[.75,.78,.82]],[0,.56,-.55,.16,.14,.85,[.15,.15,.18]],[0,.64,.05,.28,.34,1.05,[.12,.12,.15]],[0,.9,.38,.32,.26,.62,'b'],[0,.84,-.35,.26,.16,.78,[.1,.1,.12]],[0,.94,-.82,.22,.16,.38,'b'],[0,1.08,.76,.76,.06,.08,[.15,.15,.18]],[0,1.02,.96,.18,.18,.16,[1,.95,.65]],[0,.98,-1.02,.16,.1,.08,[.9,.1,.1]],[.17,.44,-.55,.08,.09,.95,[.65,.68,.72]]];
   const CD_JET=[[0,.6,0,.55,.55,3.2,'b'],[0,.62,1.75,.42,.44,.9,'b'],[0,.62,2.35,.2,.22,.5,'b'],[0,.6,2.6,.12,.1,.08,[1,.95,.6]],[0,.95,.4,.32,.38,.9,[.55,.8,1]],[-1,.6,0,1.9,.14,1,'b'],[1,.6,0,1.9,.14,1,'b'],[-1.95,.78,0,.12,.32,.5,'b'],[1.95,.78,0,.12,.32,.5,'b'],[-.95,.38,-.1,.4,.4,1.3,[.1,.1,.12]],[.95,.38,-.1,.4,.4,1.3,[.1,.1,.12]],[-.95,.38,.56,.3,.3,.1,[.05,.05,.06]],[.95,.38,.56,.3,.3,.1,[.05,.05,.06]],[-.95,.38,-.8,.25,.25,.15,[1,.55,.15]],[.95,.38,-.8,.25,.25,.15,[1,.55,.15]],[0,1.0,-1.85,.22,.75,.9,'b'],[-.55,1.05,-1.85,1,.14,.75,'b'],[.55,1.05,-1.85,1,.14,.75,'b'],[0,.6,-1.65,.3,.3,.1,[.15,.15,.18]],[0,.3,-1.0,.1,.3,1,'b']];
-  const CD_LAMBO=[[0,0.45,0,1.9,0.25,4.5,'b'],[0,0.28,0,1.96,0.08,3.6,[.04,.04,.05]],[0,0.78,-0.2,1.15,0.28,1.9,[.05,.08,.12]],[0,0.96,-0.3,1.0,0.06,1.4,'b'],[0,1.0,-0.35,0.16,0.05,1.2,[.04,.04,.05]],[0,0.75,0.9,1.2,0.3,0.06,[.05,.08,.12]],[0,0.72,-1.15,1.1,0.26,0.06,[.05,.08,.12]],[0,0.4,2.0,1.7,0.2,0.9,'b'],[0,0.36,2.35,1.5,0.14,0.45,'b'],[0,0.6,1.45,1.4,0.08,1.3,'b'],[0,0.63,-1.5,1.9,0.2,1.5,'b'],[0,0.78,-1.3,0.9,0.08,1.2,[.05,.08,.12]],[0,0.83,-0.9,0.9,0.03,0.08,[.04,.04,.05]],[0,0.83,-1.12,0.9,0.03,0.08,[.04,.04,.05]],[0,0.83,-1.34,0.9,0.03,0.08,[.04,.04,.05]],[0,0.83,-1.56,0.9,0.03,0.08,[.04,.04,.05]],[0,0.83,-1.78,0.9,0.03,0.08,[.04,.04,.05]],[0,0.22,2.35,1.75,0.05,0.5,[.04,.04,.05]],[0,0.3,2.38,1.0,0.12,0.12,[.04,.04,.05]],[0,0.52,2.52,0.5,0.08,0.1,[.04,.04,.05]],[0,0.65,-2.26,1.5,0.05,0.06,[.95,.05,.05]],[0,0.25,-2.3,1.5,0.2,0.3,[.04,.04,.05]],[0,0.95,-2.1,1.9,0.04,0.5,[.04,.04,.05]],[-0.6,0.66,1.4,0.3,0.03,0.6,[.04,.04,.05]],[-0.4,0.65,1.1,0.04,0.03,0.3,[.95,.45,.08]],[-0.95,0.7,1.4,0.42,0.2,1.2,'b'],[-0.98,0.75,-1.4,0.45,0.28,1.3,'b'],[-1.0,0.55,0.1,0.08,0.25,1.2,[.04,.04,.05]],[-1.03,0.4,0.1,0.05,0.07,1.8,[.04,.04,.05]],[-1.02,0.47,0.1,0.04,0.03,1.3,[.95,.45,.08]],[-0.6,0.55,2.4,0.45,0.05,0.1,[1,1,.95]],[-0.42,0.53,2.28,0.08,0.05,0.35,[1,1,.95]],[-0.75,0.5,2.3,0.2,0.04,0.1,[.35,.55,1]],[-1.0,0.72,0.9,0.1,0.07,0.16,[.04,.04,.05]],[-0.98,0.62,0.0,0.03,0.04,0.2,[.78,.8,.84]],[-0.4,0.55,-2.24,0.5,0.1,0.06,[.95,.05,.05]],[-0.5,0.88,-2.0,0.05,0.25,0.12,[.04,.04,.05]],[-0.25,0.42,-2.32,0.16,0.16,0.2,[.78,.8,.84]],[-0.6,0.28,-2.4,0.03,0.2,0.3,'b'],[-0.55,0.9,-0.5,0.04,0.12,0.6,[.04,.04,.05]],[-0.96,0.37,1.4,0.34,0.74,0.74,[.03,.03,.035]],[-1.06,0.37,1.4,0.06,0.52,0.52,[.95,.45,.08]],[-1.09,0.37,1.4,0.03,0.52,0.07,[.04,.04,.05]],[-1.09,0.37,1.4,0.03,0.07,0.52,[.04,.04,.05]],[-1.09,0.37,1.4,0.04,0.14,0.14,[.04,.04,.05]],[-1.0,0.2,1.5,0.06,0.1,0.22,[.95,.05,.05]],[-0.96,0.37,-1.4,0.34,0.74,0.74,[.03,.03,.035]],[-1.06,0.37,-1.4,0.06,0.52,0.52,[.95,.45,.08]],[-1.09,0.37,-1.4,0.03,0.52,0.07,[.04,.04,.05]],[-1.09,0.37,-1.4,0.03,0.07,0.52,[.04,.04,.05]],[-1.09,0.37,-1.4,0.04,0.14,0.14,[.04,.04,.05]],[-1.0,0.2,-1.3,0.06,0.1,0.22,[.95,.05,.05]],[0.6,0.66,1.4,0.3,0.03,0.6,[.04,.04,.05]],[0.4,0.65,1.1,0.04,0.03,0.3,[.95,.45,.08]],[0.95,0.7,1.4,0.42,0.2,1.2,'b'],[0.98,0.75,-1.4,0.45,0.28,1.3,'b'],[1.0,0.55,0.1,0.08,0.25,1.2,[.04,.04,.05]],[1.03,0.4,0.1,0.05,0.07,1.8,[.04,.04,.05]],[1.02,0.47,0.1,0.04,0.03,1.3,[.95,.45,.08]],[0.6,0.55,2.4,0.45,0.05,0.1,[1,1,.95]],[0.42,0.53,2.28,0.08,0.05,0.35,[1,1,.95]],[0.75,0.5,2.3,0.2,0.04,0.1,[.35,.55,1]],[1.0,0.72,0.9,0.1,0.07,0.16,[.04,.04,.05]],[0.98,0.62,0.0,0.03,0.04,0.2,[.78,.8,.84]],[0.4,0.55,-2.24,0.5,0.1,0.06,[.95,.05,.05]],[0.5,0.88,-2.0,0.05,0.25,0.12,[.04,.04,.05]],[0.25,0.42,-2.32,0.16,0.16,0.2,[.78,.8,.84]],[0.6,0.28,-2.4,0.03,0.2,0.3,'b'],[0.55,0.9,-0.5,0.04,0.12,0.6,[.04,.04,.05]],[0.96,0.37,1.4,0.34,0.74,0.74,[.03,.03,.035]],[1.06,0.37,1.4,0.06,0.52,0.52,[.95,.45,.08]],[1.09,0.37,1.4,0.03,0.52,0.07,[.04,.04,.05]],[1.09,0.37,1.4,0.03,0.07,0.52,[.04,.04,.05]],[1.09,0.37,1.4,0.04,0.14,0.14,[.04,.04,.05]],[1.0,0.2,1.5,0.06,0.1,0.22,[.95,.05,.05]],[0.96,0.37,-1.4,0.34,0.74,0.74,[.03,.03,.035]],[1.06,0.37,-1.4,0.06,0.52,0.52,[.95,.45,.08]],[1.09,0.37,-1.4,0.03,0.52,0.07,[.04,.04,.05]],[1.09,0.37,-1.4,0.03,0.07,0.52,[.04,.04,.05]],[1.09,0.37,-1.4,0.04,0.14,0.14,[.04,.04,.05]],[1.0,0.2,-1.3,0.06,0.1,0.22,[.95,.05,.05]]];
-  const CD_G63=[[0,0.85,0,1.9,0.8,4.7,'b'],[0,1.55,-0.35,1.8,0.7,3.0,'b'],[0,1.93,-0.4,1.76,0.06,2.9,'b'],[0,1.3,1.6,1.84,0.1,1.25,'b'],[0,1.02,2.37,1.0,0.45,0.05,[.04,.04,.05]],[0,0.7,2.38,1.7,0.35,0.08,[.04,.04,.05]],[0,0.45,2.4,1.0,0.12,0.06,[.78,.8,.84]],[0,0.78,2.43,0.9,0.03,0.03,[.35,.55,1]],[0,1.1,2.43,0.14,0.14,0.03,[.78,.8,.84]],[-0.4,1.02,2.41,0.04,0.4,0.03,[.78,.8,.84]],[-0.2,1.02,2.41,0.04,0.4,0.03,[.78,.8,.84]],[0.0,1.02,2.41,0.04,0.4,0.03,[.78,.8,.84]],[0.2,1.02,2.41,0.04,0.4,0.03,[.78,.8,.84]],[0.4,1.02,2.41,0.04,0.4,0.03,[.78,.8,.84]],[0,1.55,1.1,1.7,0.6,0.06,[.05,.08,.12]],[0,1.55,-1.75,1.7,0.55,0.06,[.05,.08,.12]],[0,0.6,2.45,0.5,0.12,0.02,[1,1,.95]],[0,0.65,-2.42,0.5,0.12,0.02,[1,1,.95]],[0,1.0,-2.45,0.9,0.9,0.22,[.03,.03,.035]],[0,1.0,-2.57,0.7,0.7,0.04,'b'],[0,1.0,-2.6,0.2,0.2,0.03,[.78,.8,.84]],[0,0.55,-2.38,1.9,0.3,0.15,[.04,.04,.05]],[0,1.4,-2.38,1.8,0.04,0.04,[.04,.04,.05]],[-0.6,1.38,1.6,0.12,0.04,1.0,'b'],[-0.91,1.58,0.4,0.04,0.5,1.0,[.05,.08,.12]],[-0.91,1.58,-0.85,0.04,0.5,1.0,[.05,.08,.12]],[-0.91,1.55,-1.5,0.04,0.45,0.4,[.05,.08,.12]],[-0.92,1.55,-0.2,0.05,0.55,0.06,[.04,.04,.05]],[-0.7,1.98,-0.4,0.05,0.05,2.6,[.04,.04,.05]],[-0.95,1.25,0.45,0.03,0.05,0.2,[.78,.8,.84]],[-0.95,1.25,-0.9,0.03,0.05,0.2,[.78,.8,.84]],[-0.95,0.9,0.0,0.02,0.02,3.2,[.04,.04,.05]],[-0.72,1.02,2.38,0.36,0.36,0.06,[.78,.8,.84]],[-0.72,1.02,2.41,0.28,0.28,0.05,[1,1,.95]],[-0.72,1.02,2.43,0.34,0.34,0.02,[.35,.55,1]],[-0.7,0.55,2.42,0.14,0.1,0.04,[1,1,.95]],[-0.8,1.3,2.0,0.1,0.06,0.1,[1,.6,.1]],[-0.96,1.02,1.45,0.12,0.12,1.1,[.04,.04,.05]],[-0.96,1.02,-1.45,0.12,0.12,1.1,[.04,.04,.05]],[-0.95,0.42,0,0.15,0.06,2.0,[.04,.04,.05]],[-1.0,0.46,0,0.03,0.03,1.9,[.78,.8,.84]],[-1.0,1.45,1.0,0.14,0.16,0.22,[.04,.04,.05]],[-0.8,0.8,-2.38,0.14,0.4,0.05,[.95,.05,.05]],[-0.5,0.35,-2.42,0.1,0.1,0.2,[.78,.8,.84]],[-0.95,0.45,1.45,0.32,0.9,0.9,[.03,.03,.035]],[-1.04,0.45,1.45,0.08,0.62,0.62,[.78,.8,.84]],[-1.07,0.45,1.45,0.04,0.22,0.22,[.04,.04,.05]],[-1.07,0.45,1.45,0.04,0.5,0.05,[.04,.04,.05]],[-1.07,0.45,1.45,0.04,0.05,0.5,[.04,.04,.05]],[-0.95,0.45,-1.45,0.32,0.9,0.9,[.03,.03,.035]],[-1.04,0.45,-1.45,0.08,0.62,0.62,[.78,.8,.84]],[-1.07,0.45,-1.45,0.04,0.22,0.22,[.04,.04,.05]],[-1.07,0.45,-1.45,0.04,0.5,0.05,[.04,.04,.05]],[-1.07,0.45,-1.45,0.04,0.05,0.5,[.04,.04,.05]],[0.6,1.38,1.6,0.12,0.04,1.0,'b'],[0.91,1.58,0.4,0.04,0.5,1.0,[.05,.08,.12]],[0.91,1.58,-0.85,0.04,0.5,1.0,[.05,.08,.12]],[0.91,1.55,-1.5,0.04,0.45,0.4,[.05,.08,.12]],[0.92,1.55,-0.2,0.05,0.55,0.06,[.04,.04,.05]],[0.7,1.98,-0.4,0.05,0.05,2.6,[.04,.04,.05]],[0.95,1.25,0.45,0.03,0.05,0.2,[.78,.8,.84]],[0.95,1.25,-0.9,0.03,0.05,0.2,[.78,.8,.84]],[0.95,0.9,0.0,0.02,0.02,3.2,[.04,.04,.05]],[0.72,1.02,2.38,0.36,0.36,0.06,[.78,.8,.84]],[0.72,1.02,2.41,0.28,0.28,0.05,[1,1,.95]],[0.72,1.02,2.43,0.34,0.34,0.02,[.35,.55,1]],[0.7,0.55,2.42,0.14,0.1,0.04,[1,1,.95]],[0.8,1.3,2.0,0.1,0.06,0.1,[1,.6,.1]],[0.96,1.02,1.45,0.12,0.12,1.1,[.04,.04,.05]],[0.96,1.02,-1.45,0.12,0.12,1.1,[.04,.04,.05]],[0.95,0.42,0,0.15,0.06,2.0,[.04,.04,.05]],[1.0,0.46,0,0.03,0.03,1.9,[.78,.8,.84]],[1.0,1.45,1.0,0.14,0.16,0.22,[.04,.04,.05]],[0.8,0.8,-2.38,0.14,0.4,0.05,[.95,.05,.05]],[0.5,0.35,-2.42,0.1,0.1,0.2,[.78,.8,.84]],[0.95,0.45,1.45,0.32,0.9,0.9,[.03,.03,.035]],[1.04,0.45,1.45,0.08,0.62,0.62,[.78,.8,.84]],[1.07,0.45,1.45,0.04,0.22,0.22,[.04,.04,.05]],[1.07,0.45,1.45,0.04,0.5,0.05,[.04,.04,.05]],[1.07,0.45,1.45,0.04,0.05,0.5,[.04,.04,.05]],[0.95,0.45,-1.45,0.32,0.9,0.9,[.03,.03,.035]],[1.04,0.45,-1.45,0.08,0.62,0.62,[.78,.8,.84]],[1.07,0.45,-1.45,0.04,0.22,0.22,[.04,.04,.05]],[1.07,0.45,-1.45,0.04,0.5,0.05,[.04,.04,.05]],[1.07,0.45,-1.45,0.04,0.05,0.5,[.04,.04,.05]]];
+
+  /* ===== Vehicle model builder: boxes may be pitched / rolled / yawed ([x,y,z,sx,sy,sz,col,pitch,roll,yaw]) so roofs, windshields, hoods and bumpers can slope and have sharp angled edges. Pitch>0 lowers the FRONT end of a part. x>0 parts are auto-mirrored. ===== */
+  const _carBuild=fn=>{const o=[];
+   const P=(x,y,z,sx,sy,sz,c,p,r,d)=>{p=p||0;r=r||0;d=d||0;o.push([x,y,z,sx,sy,sz,c,p,r,d]);if(x>.001)o.push([-x,y,z,sx,sy,sz,c,p,-r,-d])};
+   const oct=(x,y,z,A,t,c)=>{const sd=2*A*.4142,a=2*A;for(const q of[0,.7854]){o.push([x,y,z,a,sd,t,c,0,q,0],[x,y,z,sd,a,t,c,0,q,0])}};
+   const wheel=(sg,z,R,w,rim,acc)=>{const x=sg*.97,k=.4142,T=[.03,.03,.035];
+    for(const q of[0,.7854])o.push([x,R,z,w,2*R,2*R*k,T,q,0,0],[x,R,z,w,2*R*k,2*R,T,q,0,0]);
+    const xr=x+sg*w/2,L=R*1.25,Wd=R*.2;
+    for(const q of[0,.7854])o.push([xr,R,z,.06,L,Wd,rim,q,0,0],[xr,R,z,.06,Wd,L,rim,q,0,0]);
+    o.push([xr+sg*.02,R,z,.06,R*.38,R*.38,[.04,.04,.05],0,0,0],[xr,R*.55,z+R*.5,.05,R*.32,R*.4,acc,0,0,0])};
+   fn(P,wheel,oct,o);return o};
+  const CD_LAMBO=_carBuild((P,wheel,oct,o)=>{const K=[.04,.04,.05],GL=[.05,.09,.14],CH=[.78,.8,.84],RD=[.95,.05,.05],OR=[.95,.45,.08],WH=[1,1,.95];
+   /* tub, sills and sloped shoulders */
+   P(0,.27,0,1.96,.08,4.5,K);P(0,.5,-.05,1.98,.26,4.3,'b');P(.86,.72,-1.3,.3,.12,1.9,'b',0,.3);P(.9,.66,.2,.2,.1,1.3,'b',0,.35);P(1.0,.3,0,.07,.1,3.5,K);P(1.0,.52,.05,.03,.03,1.3,OR);
+   /* low raked nose, angled front facets, splitter */
+   P(0,.64,1.3,1.76,.08,2.0,'b',.13);P(0,.44,2.14,1.5,.2,.36,'b');P(.74,.44,2.0,.5,.2,.4,'b',0,0,-.55);P(0,.2,2.3,1.9,.04,.45,K,.06);P(0,.33,2.4,.6,.15,.06,K);P(.62,.38,2.34,.5,.13,.06,K,0,0,-.3);P(.34,.62,1.9,.3,.02,1.0,K,.13);
+   P(.62,.57,2.08,.52,.035,.2,[.85,.92,1],.13,0,-.35);P(.62,.585,2.0,.4,.02,.05,[.5,.7,1],.13,0,-.35);P(0,.5,2.33,.16,.05,.05,CH);
+   /* very raked windshield, A-pillars, tapered cabin */
+   P(0,.9,.05,1.38,.04,.78,GL,.46);P(.72,.9,.05,.05,.05,.8,K,.46,.2);P(0,1.07,-.7,1.2,.06,.8,'b');P(.64,.96,-.7,.2,.05,.8,'b',0,.5);P(.64,.88,-.3,.04,.3,1.0,GL,0,.45);P(.84,.74,-.3,.2,.1,1.6,'b',0,.35);P(.9,.52,-.2,.08,.26,1.95,'b');P(.88,.99,.32,.16,.07,.2,'b',0,0,-.3);
+   /* rear engine cover, sails, intakes */
+   P(0,.945,-1.65,1.35,.05,1.15,'b',-.22);P(0,.975,-1.65,.82,.03,.95,GL,-.22);P(.62,.93,-1.55,.1,.2,1.2,'b',-.22);P(.97,.62,-1.15,.1,.28,.95,K);P(.9,.82,-.95,.16,.05,.9,'b',-.1,.3);P(.97,.8,-1.7,.1,.2,.6,K,-.22);
+   /* rear: light bar, hex lights, diffuser, exhausts, wing */
+   P(0,.72,-2.3,1.5,.05,.05,RD);P(.62,.68,-2.25,.4,.08,.08,RD,0,0,.4);P(0,.5,-2.15,1.9,.24,.3,'b');P(0,.26,-2.22,1.5,.16,.5,K,.3);P(.2,.28,-2.3,.04,.15,.4,K,.3);P(.45,.28,-2.3,.04,.15,.4,K,.3);P(.26,.5,-2.31,.18,.13,.12,CH);o.push([0,.5,-2.31,.18,.13,.12,CH,0,0,0]);
+   P(.55,.86,-2.0,.05,.3,.3,K,-.25);P(0,.99,-2.15,1.8,.035,.55,K,.1);P(.9,.97,-2.15,.04,.16,.6,K,.1);
+   wheel(1,1.4,.37,.3,CH,RD);wheel(-1,1.4,.37,.3,CH,RD);wheel(1,-1.4,.39,.36,CH,RD);wheel(-1,-1.4,.39,.36,CH,RD);
+   P(.9,.62,1.4,.08,.1,.95,K);P(.9,.68,-1.4,.08,.1,1.0,K)});
+  const CD_G63=_carBuild((P,wheel,oct,o)=>{const K=[.04,.04,.05],GL=[.05,.08,.12],CH=[.78,.8,.84],RD=[.95,.05,.05],OR=[1,.6,.1],WH=[1,1,.95],BL=[.35,.55,1];
+   /* boxy tub, black cladding and steps */
+   P(0,.35,0,1.8,.1,4.3,K);P(0,.78,0,1.92,.55,4.7,'b');P(.97,.62,0,.04,.14,3.8,K);P(.99,.9,0,.02,.02,3.0,CH);P(1.0,.46,0,.15,.07,2.0,K);
+   /* flat hood with power bulges, flat nose, grille, skid plate */
+   P(0,1.12,1.5,1.86,.08,1.7,'b',.04);P(.5,1.17,1.5,.5,.04,1.3,'b',.04);P(0,1.0,2.38,1.92,.5,.12,'b');P(0,1.02,2.43,1.08,.46,.03,CH);P(0,1.02,2.455,1.0,.42,.03,K);
+   for(const gx of[-.4,-.2,0,.2,.4])o.push([gx,1.02,2.48,.04,.4,.03,CH,0,0,0]);
+   P(0,.6,2.36,1.9,.3,.14,K);P(.55,.58,2.44,.5,.12,.04,[.02,.02,.025]);P(0,.4,2.25,1.2,.05,.5,[.6,.62,.66],.3);P(0,.45,2.42,1.0,.12,.06,CH);P(0,.78,2.45,.9,.03,.03,BL);
+   /* round LED headlights, fender indicators */
+   oct(.72,1.04,2.44,.19,.04,CH);oct(-.72,1.04,2.44,.19,.04,CH);for(const q of[0,.7854])o.push([.72,1.04,2.47,.3,.3,.04,WH,0,q,0],[-.72,1.04,2.47,.3,.3,.04,WH,0,q,0]);P(.8,1.2,2.1,.1,.06,.14,OR);
+   /* upright cabin: lightly raked windshield, flat roof, spoiler */
+   P(0,1.95,-.45,1.74,.07,2.6,'b');P(0,1.52,.96,1.62,.78,.04,GL,-.17);P(.84,1.52,.95,.07,.78,.08,K,-.17);P(0,1.55,-1.78,1.62,.62,.04,GL);P(0,1.98,-1.85,1.7,.04,.3,K,.1);
+   P(.91,1.55,.4,.04,.52,.98,GL);P(.91,1.55,-.85,.04,.52,1.0,GL);P(.91,1.52,-1.55,.04,.45,.4,GL);P(.92,1.55,-.2,.05,.56,.1,K);P(.93,1.2,-.4,.05,.17,3.2,'b');P(.88,1.99,-.4,.05,.05,2.6,K);P(.96,1.28,.5,.03,.05,.2,CH);P(.96,1.28,-.9,.03,.05,.2,CH);
+   P(.98,1.45,1.0,.14,.16,.22,K,0,0,-.3);
+   /* angular fender flares + wheels */
+   P(1.0,1.12,1.45,.12,.12,1.2,K);P(1.0,1.12,-1.45,.12,.12,1.2,K);P(1.0,.82,2.02,.12,.55,.1,K);P(1.0,.82,.88,.12,.55,.1,K);P(1.0,.82,-.88,.12,.55,.1,K);P(1.0,.82,-2.02,.12,.55,.1,K);
+   wheel(1,1.45,.45,.32,CH,RD);wheel(-1,1.45,.45,.32,CH,RD);wheel(1,-1.45,.45,.32,CH,RD);wheel(-1,-1.45,.45,.32,CH,RD);
+   /* rear: octagonal spare wheel + cover, vertical lights, bumper, exhausts */
+   oct(0,1.28,-2.5,.45,.22,K);oct(0,1.28,-2.62,.36,.04,'b');o.push([0,1.28,-2.65,.14,.14,.03,CH,0,0,0]);
+   P(.82,.95,-2.4,.12,.5,.05,RD);P(0,.58,-2.4,1.9,.3,.16,K);P(.55,.35,-2.46,.14,.14,.2,CH);P(0,1.45,-2.38,1.8,.04,.04,K)});
+
+
   const CAR_SHAPES={car:CD,truck:CD_TRUCK,bike:CD_BIKE,jet:CD_JET,lamborghini:CD_LAMBO,g63:CD_G63};
   const VT=['lamborghini','truck','g63','car','bike','jet'],VSZ=[1.2,1.5,1.2,.9,.8,1.1],VM=[1.2,.75,.9,1,1.6,2.1],VCAP={car:7,truck:7,bike:0,jet:1,lamborghini:2,g63:7};
 
-  function carDraw(c){const a=c.yaw,s=Math.sin(a),k=Math.cos(a),q=c.s||1,Y=c.y||0;const _pt=ACTIVE_TEX;if(SKIN_TEX.vehicle)ACTIVE_TEX=SKIN_TEX.vehicle;for(const[ox,oy,oz,sx,sy,sz,col]of CAR_SHAPES[c.type||'car'])box(c.x+(ox*k+oz*s)*q,oy*q+Y,c.z+(-ox*s+oz*k)*q,a,sx*q,sy*q,sz*q,col==='b'?c.c:col);ACTIVE_TEX=_pt}
+  /* ===== Exact-geometry Lamborghini & G63 meshes (from model viewer) ===== */
+  const _VM={};const _vmGet=t=>{if(_VM[t])return _VM[t];
+  const mk=(()=>{const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm=a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l]};
+function buildMesh(parts, bodyCol){
+  const G={};
+  const push=(p,n,c)=>{const k=c[0]+','+c[1]+','+c[2];(G[k]||(G[k]=[])).push(p[0],p[1],p[2],n[0],n[1],n[2],0,0)};
+
+  function poly(pts,c){
+    if(pts.length<3)return;
+    let nx=0,ny=0,nz=0;
+    for(let i=0;i<pts.length;i++){
+      const a=pts[i],b=pts[(i+1)%pts.length];
+      nx+=(a[1]-b[1])*(a[2]+b[2]);
+      ny+=(a[2]-b[2])*(a[0]+b[0]);
+      nz+=(a[0]-b[0])*(a[1]+b[1]);
+    }
+    const n=norm([nx,ny,nz]);
+    for(let i=1;i<pts.length-1;i++){
+      push(pts[0],n,c);push(pts[i],n,c);push(pts[i+1],n,c);
+    }
+  }
+
+  function box(cx,cy,cz,w,h,l,c){
+    const x0=cx-w/2,x1=cx+w/2,y0=cy-h/2,y1=cy+h/2,z0=cz-l/2,z1=cz+l/2;
+    poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],c);
+    poly([[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],c);
+    poly([[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]],c);
+    poly([[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],c);
+    poly([[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]],c);
+    poly([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],c);
+  }
+
+  function cyl(cx,cy,cz,rad,wid,axis,c,segs=20){
+    segs=segs||20;
+    const half=wid/2, ring=[];
+    for(let i=0;i<segs;i++){
+      const a=i/segs*Math.PI*2, ca=Math.cos(a), sa=Math.sin(a);
+      let p1,p2,n1;
+      if(axis==='x'){
+        p1=[cx-half,cy+sa*rad,cz+ca*rad];
+        p2=[cx+half,cy+sa*rad,cz+ca*rad];
+        n1=[0,sa,ca];
+      } else if(axis==='y'){
+        p1=[cx+ca*rad,cy-half,cz+sa*rad];
+        p2=[cx+ca*rad,cy+half,cz+sa*rad];
+        n1=[ca,0,sa];
+      } else {
+        p1=[cx+ca*rad,cy+sa*rad,cz-half];
+        p2=[cx+ca*rad,cy+sa*rad,cz+half];
+        n1=[ca,sa,0];
+      }
+      ring.push({p1,p2,n1});
+    }
+    for(let i=0;i<segs;i++){
+      const a=ring[i],b=ring[(i+1)%segs];
+      push(a.p1,a.n1,c);push(b.p1,b.n1,c);push(b.p2,b.n1,c);
+      push(a.p1,a.n1,c);push(b.p2,b.n1,c);push(a.p2,a.n1,c);
+    }
+    const nA=axis==='x'?[-1,0,0]:axis==='y'?[0,-1,0]:[0,0,-1];
+    const nB=axis==='x'?[1,0,0]:axis==='y'?[0,1,0]:[0,0,1];
+    const cA=axis==='x'?[cx-half,cy,cz]:axis==='y'?[cx,cy-half,cz]:[cx,cy,cz-half];
+    const cB=axis==='x'?[cx+half,cy,cz]:axis==='y'?[cx,cy+half,cz]:[cx,cy,cz+half];
+    for(let i=0;i<segs;i++){
+      const a=ring[i].p1,b=ring[(i+1)%segs].p1;
+      push(cA,nA,c);push(b,nA,c);push(a,nA,c);
+      const a2=ring[i].p2,b2=ring[(i+1)%segs].p2;
+      push(cB,nB,c);push(a2,nB,c);push(b2,nB,c);
+    }
+  }
+
+  function hull(slices, c){
+    const rings=[];
+    for(const s of slices){
+      const {z,w,y0,y1,tw,t1}=s;
+      rings.push([
+        [-w/2,y0,z],
+        [ w/2,y0,z],
+        [ w/2,y1,z],
+        [ tw/2,t1,z],
+        [-tw/2,t1,z],
+        [-w/2,y1,z]
+      ]);
+    }
+    const N=6;
+    for(let s=0;s<rings.length-1;s++){
+      const A0=rings[s], B0=rings[s+1];
+      for(let i=0;i<N;i++){
+        const j=(i+1)%N;
+        poly([A0[i],A0[j],B0[j],B0[i]], c);
+      }
+    }
+    poly(rings[0].slice().reverse(), c);
+    poly(rings[rings.length-1], c);
+  }
+
+  function tube(points, radius, c, segs=10){
+    segs=segs||10;
+    const rings=[];
+    for(let pi=0;pi<points.length;pi++){
+      const p=points[pi];
+      const prev=points[Math.max(0,pi-1)], next=points[Math.min(points.length-1,pi+1)];
+      const tang=norm(sub(next,prev));
+      let up=[0,1,0];
+      if(Math.abs(dot(tang,up))>0.9) up=[1,0,0];
+      const side=norm(cross(tang,up));
+      const bin=norm(cross(tang,side));
+      const ring=[];
+      for(let i=0;i<segs;i++){
+        const a=i/segs*Math.PI*2, ca=Math.cos(a), sa=Math.sin(a);
+        ring.push([
+          p[0]+side[0]*ca*radius+bin[0]*sa*radius,
+          p[1]+side[1]*ca*radius+bin[1]*sa*radius,
+          p[2]+side[2]*ca*radius+bin[2]*sa*radius
+        ]);
+      }
+      rings.push(ring);
+    }
+    for(let r=0;r<rings.length-1;r++){
+      for(let i=0;i<segs;i++){
+        const j=(i+1)%segs;
+        poly([rings[r][i],rings[r][j],rings[r+1][j],rings[r+1][i]],c);
+      }
+    }
+    poly(rings[0].slice().reverse(),c);
+    poly(rings[rings.length-1],c);
+  }
+
+  for(const p of parts){
+    if(p[0]==='C'){
+      const c=(p[7]==='b')?bodyCol:p[7];
+      cyl(p[1],p[2],p[3],p[4],p[5],p[6],c,p[8]);
+    } else if(p[0]==='H'){
+      const c=(p[2]==='b')?bodyCol:p[2];
+      hull(p[1],c);
+    } else if(p[0]==='T'){
+      const c=(p[3]==='b')?bodyCol:p[3];
+      tube(p[1],p[2],c,p[4]);
+    } else if(Array.isArray(p[0])){
+      const c=(p[p.length-1]==='b')?bodyCol:p[p.length-1];
+      poly(p.slice(0,-1),c);
+    } else {
+      const c=(p[6]==='b')?bodyCol:p[6];
+      box(p[0],p[1],p[2],p[3],p[4],p[5],c);
+    }
+  }
+  return Object.entries(G).map(([col,vv])=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vv),gl.STATIC_DRAW);return{b,n:vv.length/8,c:col.split(',').map(Number)}})
+}
+const BODY_G63=[.075,.082,.095];     /* satin graphite — lets glass/creases read */
+const CARBON=[.028,.03,.036];
+const CHROME=[.68,.71,.76];
+const GLASS=[.04,.06,.09];
+const TYRE=[.016,.016,.02];
+const RED_BRAKE=[.95,.08,.08];
+
+/* Hull: cowl at z=1.32, roof front at z=0.86 -> strong rake */
+const G63_SLICES=[
+  {z:-2.46, w:1.76,y0:.38,y1:.98,tw:1.48,t1:1.90},
+  {z:-2.30, w:1.90,y0:.34,y1:1.02,tw:1.70,t1:1.96},
+  {z:-1.20, w:1.96,y0:.32,y1:1.02,tw:1.80,t1:1.98},
+  {z:  .20, w:1.96,y0:.32,y1:1.02,tw:1.80,t1:1.98},
+  {z:  .84, w:1.96,y0:.32,y1:1.02,tw:1.76,t1:1.96},   /* roof front (above windshield top) */
+  {z: 1.02, w:1.96,y0:.32,y1:1.01,tw:1.72,t1:1.94},   /* mid windshield */
+  {z: 1.30, w:1.94,y0:.32,y1:1.00,tw:1.78,t1:1.17},   /* cowl -> hood */
+  {z: 1.86, w:1.90,y0:.32,y1:.97, tw:1.78,t1:1.12},
+  {z: 2.26, w:1.86,y0:.32,y1:.93, tw:1.76,t1:1.05},
+  {z: 2.42, w:1.78,y0:.34,y1:.86, tw:1.68,t1:.97}
+];
+
+const CD_G63=[
+  ['H', G63_SLICES, 'b'],
+  [[-1.0,.14,-2.5],[1.0,.14,-2.5],[.98,.16,2.46],[-.98,.16,2.46],CARBON],
+
+  /* hood bulges + shutline */
+  [-.52,1.18,1.58,.34,.05,1.30,'b'],
+  [ .52,1.18,1.58,.34,.05,1.30,'b'],
+  [[-.88,1.13,2.30],[.88,1.13,2.30],[.9,1.17,1.32],[-.9,1.17,1.32],'b'],
+
+  /* --- WINDSHIELD: raked back ~32° (top is 0.48m behind base over 0.75m height) --- */
+  // black surround
+  [[-.80,1.14,1.24],[.80,1.14,1.24],[.78,1.94,.80],[-.78,1.94,.80],CARBON],
+  // glass
+  [[-.75,1.17,1.22],[.75,1.17,1.22],[.73,1.92,.80],[-.73,1.92,.80],GLASS],
+  // reflection strip
+  [[-.56,1.30,1.16],[.08,1.30,1.16],[.03,1.78,.86],[-.51,1.78,.86],[.14,.19,.27]],
+  // top tint band
+  [[-.74,1.80,.82],[.74,1.80,.82],[.73,1.94,.80],[-.73,1.94,.80],[.02,.03,.05]],
+  // cowl, wipers, mirror
+  [0,1.10,1.30,1.68,.07,.14,CARBON],
+  [-.34,1.14,1.26,.52,.03,.04,[.02,.02,.025]],
+  [ .26,1.14,1.26,.52,.03,.04,[.02,.02,.025]],
+  [0,1.70,.92,.26,.09,.06,CARBON],
+
+  /* roof + subtle roof rails + light bar */
+  [[-.86,2.01,1.16],[.86,2.01,1.16],[.83,2.03,-1.52],[-.83,2.03,-1.52],'b'],
+  ...[-1,1].flatMap(sx=>[
+    ['T',[[sx*.72,2.08,.92],[sx*.73,2.10,.25],[sx*.73,2.10,-.70],[sx*.72,2.08,-1.36]],.025,CHROME,8]
+  ]),
+  [0,2.03,1.10,1.58,.07,.10,CARBON],
+  [0,2.10,.86,1.15,.05,.12,[.05,.05,.06]],
+  [0,2.13,.86,1.08,.04,.04,CHROME],
+
+  /* A/B/C/D pillars — A pillar follows the 32° rake */
+  ...[-1,1].flatMap(sx=>[
+    [[sx*.81,1.12,1.28],[sx*.87,1.12,1.28],[sx*.83,2.01,1.10],[sx*.78,2.01,1.10],'b'],
+    [sx*.93,1.54,.44,.07,.86,.08,'b'],
+    [sx*.93,1.54,-.40,.07,.86,.08,'b'],
+    [sx*.93,1.54,-1.20,.08,.86,.10,'b'],
+    [sx*.93,1.54,-1.90,.08,.86,.10,'b']
+  ]),
+
+  /* side glass */
+  ...[-1,1].flatMap(sx=>[
+    [[sx*.955,1.20,1.20],[sx*.955,1.20,.46],[sx*.955,1.90,.46],[sx*.955,1.90,.84],GLASS],
+    [sx*.96,1.56,.00,.03,.62,.72,GLASS],
+    [sx*.96,1.56,-.90,.03,.62,.66,GLASS],
+    [sx*.965,1.22,.56,.02,.03,.92,CHROME],
+    [sx*.965,1.90,.56,.02,.03,.92,CHROME]
+  ]),
+
+  /* rear glass + high brake light */
+  [[-.78,1.26,-1.46],[.78,1.26,-1.46],[.74,1.90,-1.46],[-.74,1.90,-1.46],GLASS],
+  [0,1.94,-1.48,.58,.04,.03,[.92,.08,.08]],
+
+  /* door handles, shut lines, mirror caps and side trim */
+  ...[-1,1].flatMap(sx=>[
+    [sx*1.0,.92,.52,.035,.065,.22,CARBON],
+    [sx*1.0,.92,-.24,.035,.065,.22,CARBON],
+    [sx*1.0,.80,0,.025,.045,4.2,[.12,.13,.15]],
+    [sx*1.0,.58,0,.025,.035,4.2,[.12,.13,.15]],
+    [sx*1.015,1.24,.86,.16,.12,.22,'b'],
+    [sx*1.10,1.25,.86,.035,.08,.13,CHROME]
+  ]),
+  [-1.08,1.26,.86,.20,.14,.16,'b'],
+  [ 1.08,1.26,.86,.20,.14,.16,'b'],
+  [-1.02,1.26,.86,.06,.10,.10,CARBON],
+  [ 1.02,1.26,.86,.06,.10,.10,CARBON],
+
+  /* Panamericana grille */
+  [0,1.00,2.52,1.42,.42,.06,CARBON],
+  ...Array.from({length:13},(_,i)=>{
+    const x=-.62+i*.103;
+    return [x,1.00,2.55,.045,.36,.03,CHROME];
+  }),
+  [0,1.23,2.55,1.42,.05,.03,CHROME],
+  ['C', 0,1.00,2.58, .07,.03,'z',CHROME,12],
+
+  /* lower bumper + intakes + chrome */
+  [0,.68,2.52,1.9,.30,.14,CARBON],
+  [-.55,.68,2.58,.50,.18,.05,CARBON],
+  [ .55,.68,2.58,.50,.18,.05,CARBON],
+  [0,.52,2.58,1.7,.05,.04,CHROME],
+  [0,.62,2.54,1.98,.26,.22,'b'],
+
+  /* round LED headlights */
+  [-.69,1.02,2.56,.34,.34,.06,[.18,.19,.22]],
+  [ .69,1.02,2.56,.34,.34,.06,[.18,.19,.22]],
+  ['C', -.69,1.02,2.59, .15,.04,'z',[1,1,.98],18],
+  ['C',  .69,1.02,2.59, .15,.04,'z',[1,1,.98],18],
+  ['C', -.69,1.02,2.60, .09,.03,'z',[1,1,.94],18],
+  ['C',  .69,1.02,2.60, .09,.03,'z',[1,1,.94],18],
+  [-.86,.86,2.56,.12,.14,.04,[1,.62,.15]],
+  [ .86,.86,2.56,.12,.14,.04,[1,.62,.15]],
+
+  /* rear bumper, spare wheel, taillights */
+  [0,.62,-2.46,1.96,.26,.20,'b'],
+  ['C', 0,1.10,-2.64, .42,.24,'z',[.05,.05,.06],24],
+  ['C', 0,1.10,-2.77, .33,.05,'z',CHROME,24],
+  ['C', 0,1.10,-2.80, .24,.05,'z',[.04,.04,.05],24],
+  ['C', 0,1.10,-2.83, .12,.03,'z',CHROME,16],
+  [-.86,.98,-2.48,.16,.34,.05,[.92,.08,.08]],
+  [ .86,.98,-2.48,.16,.34,.05,[.92,.08,.08]],
+  [-.86,.98,-2.50,.10,.26,.03,[1,.4,.2]],
+  [ .86,.98,-2.50,.10,.26,.03,[1,.4,.2]],
+
+  /* running boards */
+  [-1.03,.42,0,.14,.07,3.2,CARBON],
+  [ 1.03,.42,0,.14,.07,3.2,CARBON],
+  [-1.03,.36,0,.10,.04,3.0,CHROME],
+  [ 1.03,.36,0,.10,.04,3.0,CHROME],
+
+  /* flared wheel arches */
+  ...[-1,1].flatMap(sx=>[
+    [[sx*.90,.46,1.05],[sx*1.06,.46,1.05],[sx*1.04,.78,1.55],[sx*.92,.78,1.55],'b'],
+    [[sx*.92,.78,1.55],[sx*1.04,.78,1.55],[sx*1.02,.78,2.05],[sx*.90,.78,2.05],'b'],
+    [[sx*.90,.78,1.55],[sx*1.02,.78,1.55],[sx*1.02,.46,1.55],[sx*.90,.46,1.55],'b'],
+    [[sx*.90,.46,2.05],[sx*1.02,.46,2.05],[sx*1.02,.78,2.05],[sx*.90,.78,2.05],'b'],
+    [[sx*.90,.46,-2.05],[sx*1.06,.46,-2.05],[sx*1.04,.78,-1.55],[sx*.92,.78,-1.55],'b'],
+    [[sx*.92,.78,-1.55],[sx*1.04,.78,-1.55],[sx*1.02,.78,-1.05],[sx*.90,.78,-1.05],'b'],
+    [[sx*.90,.78,-1.55],[sx*1.02,.78,-1.55],[sx*1.02,.46,-1.55],[sx*.90,.46,-1.55],'b'],
+    [[sx*.90,.46,-1.05],[sx*1.02,.46,-1.05],[sx*1.02,.78,-1.05],[sx*.90,.78,-1.05],'b']
+  ]),
+
+  /* realistic multi-spoke G63 wheels */
+  ...[-1,1].flatMap(sx=>[-1.55,1.55].flatMap(sz=>{
+    const wx=sx*1.02, wy=.38;
+    const arr=[
+      ['C', wx, wy, sz, .40, .16, 'x', TYRE, 28],
+      ['C', wx+sx*.05, wy, sz, .42, .06, 'x', TYRE, 28],
+      ['C', wx+sx*.10, wy, sz, .40, .04, 'x', TYRE, 28],
+      ['C', wx+sx*.11, wy, sz, .30, .05, 'x', [.04,.04,.05], 28],
+      ['C', wx+sx*.13, wy, sz, .28, .025,'x', CHROME, 28],
+      ['C', wx+sx*.14, wy, sz, .25, .03, 'x', [.12,.13,.15], 28],
+      ['C', wx+sx*.16, wy, sz, .09, .04, 'x', [.02,.02,.025], 16],
+      ['C', wx+sx*.18, wy, sz, .06, .02, 'x', CHROME, 16],
+      ['C', wx+sx*.09, wy, sz, .22, .03, 'x', [.45,.46,.5], 24],
+      [wx+sx*.07, wy, sz-.16, .05, .18, .10, RED_BRAKE]
+    ];
+    for(let i=0;i<10;i++){
+      const a=i/10*Math.PI*2 + 0.15;
+      const r=.135;
+      arr.push([wx+sx*.155, wy+Math.cos(a)*r, sz+Math.sin(a)*r,
+                .035,.075,.22, CHROME]);
+      const a2=a+0.09;
+      arr.push([wx+sx*.155, wy+Math.cos(a2)*r, sz+Math.sin(a2)*r,
+                .03,.06,.20, CHROME]);
+    }
+    for(let i=0;i<5;i++){
+      const a=i/5*Math.PI*2;
+      arr.push(['C', wx+sx*.17, wy+Math.cos(a)*.085, sz+Math.sin(a)*.085,
+                .018,.03,'x', CHROME, 6]);
+    }
+    arr.push(['C', sx*.86, wy, sz, .39, .04, 'x', CARBON, 28]);
+    return arr;
+  })),
+
+  /* exhausts + plates */
+  ['T', [[-.55,.34,-2.42],[-.55,.34,-2.56]], .07, [.45,.45,.48], 10],
+  ['T', [[ .55,.34,-2.42],[ .55,.34,-2.56]], .07, [.45,.45,.48], 10],
+  [0,.48,2.68,.34,.14,.04,[.85,.86,.88]],
+  [0,.62,-2.55,.5,.14,.03,[.85,.86,.88]]
+];
+
+/* ============================================================
+   LAMBORGHINI TERZO MILLENNIO — sculpted front & body
+   ============================================================ */
+const BODY_LAMBO=[.24,.27,.31];
+const CARBON_D=[.012,.018,.028];
+const ORANGE=[1.0,.34,.045];
+const ORANGE_BRIGHT=[1.0,.48,.075];
+const GLASS_DARK=[.015,.030,.055];
+const RED_LAMP=[1.0,.10,.06];
+
+const LAMBO_SLICES=[
+  /* Long, low wedge nose; broad shoulders; pinched tail */
+  {z: 2.72,w:.12,y0:.15,y1:.20,tw:.10,t1:.22},
+  {z: 2.54,w:.52,y0:.14,y1:.28,tw:.38,t1:.35},
+  {z: 2.25,w:1.18,y0:.14,y1:.38,tw:.82,t1:.52},
+  {z: 1.92,w:1.58,y0:.14,y1:.48,tw:1.05,t1:.70},
+  {z: 1.52,w:1.78,y0:.14,y1:.56,tw:1.12,t1:.82},
+  {z: 1.08,w:1.84,y0:.14,y1:.58,tw:1.08,t1:.91},
+  {z:  .58,w:1.82,y0:.14,y1:.56,tw:.96,t1:.98},
+  {z:  .08,w:1.80,y0:.14,y1:.54,tw:.88,t1:1.00},
+  {z: -.48,w:1.82,y0:.14,y1:.56,tw:.88,t1:.98},
+  {z: -.96,w:1.88,y0:.14,y1:.60,tw:1.00,t1:.94},
+  {z:-1.42,w:1.94,y0:.15,y1:.66,tw:1.26,t1:.90},
+  {z:-1.88,w:1.98,y0:.16,y1:.68,tw:1.48,t1:.86},
+  {z:-2.24,w:1.82,y0:.18,y1:.60,tw:1.40,t1:.80},
+  {z:-2.46,w:1.30,y0:.20,y1:.48,tw:.96,t1:.66}
+];
+
+const CD_LAMBO=[
+  ['H',LAMBO_SLICES,'b'],
+  /* carbon undertray */
+  [[-.88,.12,-2.42],[.88,.12,-2.42],[.82,.12,2.55],[-.82,.12,2.55],CARBON_D],
+
+  /* Low, sloping nose surfaces: no flat upright bumper slab */
+  [[-.56,.34,2.24],[.56,.34,2.24],[.24,.22,2.70],[-.24,.22,2.70],'b'],
+  [[-.76,.29,2.10],[-.54,.31,2.10],[-.22,.22,2.68],[-.48,.23,2.52],CARBON_D],
+  [[.54,.31,2.10],[.76,.29,2.10],[.48,.23,2.52],[.22,.22,2.68],CARBON_D],
+  /* central nose spine and deep split intake */
+  [[-.07,.38,1.86],[-.045,.27,2.66],[.045,.27,2.66],[.07,.38,1.86],'b'],
+  [[-.40,.22,2.48],[.40,.22,2.48],[.28,.18,2.66],[-.28,.18,2.66],CARBON_D],
+  [[-.76,.19,2.42],[.76,.19,2.42],[.64,.17,2.56],[-.64,.17,2.56],CARBON_D],
+  /* front splitter: narrow swept wings */
+  [[-1.00,.13,2.42],[-.68,.13,2.42],[-.35,.14,2.68],[-.92,.14,2.60],CARBON_D],
+  [[1.00,.13,2.42],[.68,.13,2.42],[.35,.14,2.68],[.92,.14,2.60],CARBON_D],
+
+  /* Y-inspired slim headlights set into the upper fenders */
+  ...[-1,1].flatMap(sx=>[
+    [[sx*.48,.47,2.20],[sx*.88,.48,2.05],[sx*.82,.54,2.22],[sx*.52,.54,2.34],CARBON_D],
+    [[sx*.54,.51,2.24],[sx*.83,.52,2.10],[sx*.77,.55,2.20],[sx*.58,.55,2.29],[1.0,.98,.86]],
+    [[sx*.68,.48,2.12],[sx*.73,.49,2.04],[sx*.59,.55,2.23],[sx*.54,.55,2.26],[1.0,.98,.86]]
+  ]),
+
+  /* sculpted wheel-arch shoulders and crisp fender planes */
+  ...[-1,1].flatMap(sx=>[
+    [[sx*.76,.48,1.80],[sx*.98,.48,1.48],[sx*.98,.49,1.08],[sx*.72,.48,1.20],'b'],
+    [[sx*.98,.48,1.48],[sx*.96,.40,1.12],[sx*.90,.38,.86],[sx*.98,.50,.82],'b'],
+    [[sx*.96,.48,-1.02],[sx*.99,.48,-1.48],[sx*.96,.40,-1.82],[sx*.84,.42,-1.74],'b'],
+    [[sx*.98,.49,-1.48],[sx*.94,.38,-1.82],[sx*.78,.34,-2.06],[sx*.88,.50,-2.10],'b'],
+    [[sx*.78,.56,1.28],[sx*.88,.62,1.10],[sx*.90,.62,-.98],[sx*.78,.56,-1.18],CARBON_D],
+    /* angular side blade behind front wheel */
+    [[sx*.91,.32,.72],[sx*.94,.32,.20],[sx*.96,.72,-.48],[sx*.92,.78,-.86],CARBON_D],
+    [[sx*.94,.25,.54],[sx*.98,.25,.14],[sx*.98,.30,-.72],[sx*.94,.30,-1.02],ORANGE],
+    /* deep triangular side intake */
+    [[sx*.90,.40,.20],[sx*.99,.40,-.72],[sx*.92,.78,-1.18],[sx*.82,.76,-.42],CARBON_D],
+    [[sx*.94,.42,.05],[sx*.98,.42,-.62],[sx*.90,.66,-1.02],[sx*.86,.66,-.34],[.055,.065,.08]],
+    /* door crease and lower sill */
+    [[sx*.91,.28,.52],[sx*.92,.28,-.80],[sx*.96,.32,-1.54],[sx*.94,.32,-.34],CARBON_D],
+    [[sx*.94,.16,.84],[sx*.96,.16,.84],[sx*.96,.18,-1.72],[sx*.94,.18,-1.72],ORANGE]
+  ]),
+
+  /* INTEGRATED TERZO CANOPY — glass surfaces are offset just OUTSIDE
+     the sculpted body. Front is +Z. Panes are deliberately broad and
+     high-contrast so they remain clearly visible from every orbit angle. */
+
+  /* Extra-wide panoramic windshield, following the nose-to-roof rake.
+     Lower edge sits above the cowl; upper edge spans the full canopy. */
+  [[-.635,.865,1.325],[.635,.865,1.325],[.505,1.135,.405],[-.505,1.135,.405],CARBON_D],
+  [[-.608,.884,1.306],[.608,.884,1.306],[.482,1.151,.423],[-.482,1.151,.423],GLASS_DARK],
+  /* thick, readable windshield perimeter */
+  ['T',[[-.608,.884,1.306],[-.482,1.151,.423]],.020,CARBON_D,10],
+  ['T',[[.608,.884,1.306],[.482,1.151,.423]],.020,CARBON_D,10],
+  ['T',[[-.482,1.151,.423],[0,1.165,.405],[.482,1.151,.423]],.016,CARBON_D,10],
+  ['T',[[-.575,.902,1.29],[0,.91,1.30],[.575,.902,1.29]],.013,[.42,.52,.63],9],
+  /* broad glass reflections */
+  [[-.43,.925,1.22],[-.24,.94,1.24],[-.13,1.105,.63],[-.32,1.10,.65],[.22,.31,.42]],
+  [[.16,1.105,.64],[.28,1.105,.64],[.39,1.145,.45],[.27,1.145,.45],[.14,.21,.30]],
+  /* paired wipers seated along the lower windshield edge */
+  ['T',[[-.40,.892,1.325],[-.16,.905,1.305],[.015,.906,1.30]],.013,[.10,.12,.15],9],
+  ['T',[[.40,.892,1.325],[.16,.905,1.305],[-.015,.906,1.30]],.013,[.10,.12,.15],9],
+  [0,.855,1.345,1.12,.035,.10,CARBON_D],
+
+  /* Side windows: each pane is moved outboard of the roof and shoulder
+     surfaces. The lower edge follows the door shoulder, not the cabin. */
+  ...[-1,1].flatMap(sx=>[
+    /* large main door window */
+    [[sx*.515,1.135,.405],[sx*.585,1.105,-.43],[sx*.875,.755,-.66],[sx*.825,.805,.98],GLASS_DARK],
+    /* rear quarter window under the flying buttress */
+    [[sx*.585,1.105,-.43],[sx*.585,1.055,-.86],[sx*.755,.875,-1.18],[sx*.875,.755,-.66],GLASS_DARK],
+    /* A-pillar, B-pillar and rear quarter frame */
+    ['T',[[sx*.515,1.145,.405],[sx*.585,1.115,-.43]],.025,CARBON_D,10],
+    ['T',[[sx*.585,1.115,-.43],[sx*.585,1.065,-.86],[sx*.755,.885,-1.18]],.022,CARBON_D,10],
+    ['T',[[sx*.825,.815,.98],[sx*.875,.765,-.66],[sx*.755,.885,-1.18]],.018,CARBON_D,9],
+    /* top and bottom seals */
+    ['T',[[sx*.515,1.145,.405],[sx*.585,1.115,-.43],[sx*.585,1.065,-.86]],.012,[.28,.35,.44],8],
+    ['T',[[sx*.825,.815,.98],[sx*.875,.765,-.66],[sx*.755,.885,-1.18]],.014,CARBON_D,9],
+    /* visible glass highlight */
+    ['T',[[sx*.55,1.12,.12],[sx*.625,1.04,-.36],[sx*.72,.94,-.77]],.012,[.35,.44,.55],8],
+
+    /* Mirrors mounted directly at the forward upper door corner.
+       Stalk starts on the exterior skin; housing overlaps its mount. */
+    ['T',[[sx*.565,.91,.60],[sx*.735,.925,.69],[sx*.865,.91,.78]],.035,CARBON_D,10],
+    [[sx*.79,.895,.69],[sx*.955,.925,.76],[sx*.985,.965,.91],[sx*.845,.985,.99],[sx*.765,.94,.86],CARBON_D],
+    [[sx*.825,.925,.84],[sx*.94,.946,.83],[sx*.96,.963,.91],[sx*.845,.958,.95],[.30,.39,.50]],
+    ['T',[[sx*.835,.96,.95],[sx*.95,.972,.93]],.011,[.78,.85,.93],8],
+    ['T',[[sx*.80,.914,.74],[sx*.91,.934,.79]],.014,ORANGE,8]
+  ]),
+
+  /* Rear panoramic glass, lifted clear of the engine-cover body panels. */
+  [[-.49,1.015,-.84],[.49,1.015,-.84],[.615,.855,-1.30],[-.615,.855,-1.30],CARBON_D],
+  [[-.46,1.035,-.855],[.46,1.035,-.855],[.585,.875,-1.275],[-.585,.875,-1.275],GLASS_DARK],
+  ['T',[[-.46,1.04,-.86],[0,1.055,-.88],[.46,1.04,-.86]],.013,[.32,.41,.52],9],
+  ['T',[[-.58,.885,-1.27],[-.29,.99,-1.08],[0,1.02,-1.00],[.29,.99,-1.08],[.58,.885,-1.27]],.013,[.25,.33,.42],9],
+  /* canopy roof edge highlights */
+  ['T',[[-.48,1.15,.34],[-.40,1.16,-.18],[-.46,1.045,-.84]],.014,[.32,.40,.50],9],
+  ['T',[[.48,1.15,.34],[.40,1.16,-.18],[.46,1.045,-.84]],.014,[.32,.40,.50],9],
+
+  /* rear engine cover, buttresses and louvres */
+  [[-.58,.78,-.82],[.58,.78,-.82],[.68,.72,-1.92],[-.68,.72,-1.92],CARBON_D],
+  [[-.46,.84,-.88],[-.34,.92,-.96],[-.56,.78,-1.96],[-.72,.72,-1.88],'b'],
+  [[.46,.84,-.88],[.34,.92,-.96],[.56,.78,-1.96],[.72,.72,-1.88],'b'],
+  ...[-.42,-.28,-.14,.14,.28,.42].map(dx=>
+    [dx,.825,-1.43,.045,.025,.78,[.16,.17,.19]]
+  ),
+  /* rear diffuser and slim red light signature */
+  [[-.96,.18,-2.40],[.96,.18,-2.40],[.82,.34,-2.18],[-.82,.34,-2.18],CARBON_D],
+  [[-.82,.62,-2.34],[.82,.62,-2.34],[.66,.78,-2.18],[-.66,.78,-2.18],CARBON_D],
+  [-.68,.69,-2.35,.42,.035,.025,RED_LAMP],
+  [ .68,.69,-2.35,.42,.035,.025,RED_LAMP],
+  [0,.70,-2.35,.62,.025,.025,RED_LAMP],
+  ...[-.78,-.52,-.26,0,.26,.52,.78].map(x=>
+    [x,.22,-2.40,.055,.25,.38,CARBON_D]
+  ),
+  /* slim raised rear aero blade */
+  [[-.94,.91,-2.10],[.94,.91,-2.10],[.88,.88,-1.90],[-.88,.88,-1.90],CARBON_D],
+
+
+  /* ============================================================
+     TERZO MILLENNIO — fine exterior detailing package
+     Layered carbon aero, optical units, panel shut-lines,
+     cooling hardware, cockpit fittings and rear mechanisms.
+     ============================================================ */
+
+  /* Front fascia: recessed optical housings, crisp LED blades,
+     inner projector lenses and vertical corner air curtains. */
+  ...[-1,1].flatMap(sx=>[
+    [[sx*.48,.43,2.265],[sx*.88,.44,2.105],[sx*.84,.485,2.17],[sx*.52,.49,2.315],CARBON_D],
+    ['T',[[sx*.53,.505,2.30],[sx*.66,.515,2.245],[sx*.79,.50,2.17]],.018,[.88,.94,1.0],8],
+    ['C',sx*.70,.465,2.185,.032,.018,'z',[.70,.86,1.0],12],
+    ['C',sx*.70,.465,2.205,.014,.012,'z',[1,1,1],12],
+    /* black inset under each headlight with small cooling vanes */
+    [[sx*.78,.245,2.42],[sx*.97,.245,2.37],[sx*.91,.37,2.29],[sx*.73,.36,2.34],CARBON_D],
+    ...[0,1,2].map(i=>[
+      sx*(.79+i*.045),.285,2.385-i*.012,.018,.105,.025,[.22,.25,.29]
+    ]),
+    /* front corner amber marker and carbon canard */
+    [sx*.94,.34,2.28,.025,.075,.035,ORANGE],
+    [[sx*.83,.16,2.48],[sx*1.04,.15,2.40],[sx*.97,.12,2.60],[sx*.78,.13,2.61],CARBON_D],
+    [[sx*.88,.20,2.31],[sx*1.02,.18,2.22],[sx*.98,.15,2.48],[sx*.85,.16,2.49],[.08,.09,.11]]
+  ]),
+
+  /* Hood precision creases and layered forged-carbon front aero.
+     Thin tubes are used as raised seam highlights, not broad slabs. */
+  ...[-1,1].flatMap(sx=>[
+    ['T',[[sx*.18,.392,2.48],[sx*.34,.43,2.17],[sx*.56,.49,1.83],[sx*.78,.49,1.54]],.012,[.43,.47,.53],7],
+    ['T',[[sx*.44,.365,2.43],[sx*.68,.40,2.10],[sx*.91,.43,1.78]],.009,[.11,.13,.16],6],
+    [[sx*.26,.24,2.50],[sx*.43,.23,2.49],[sx*.56,.21,2.65],[sx*.34,.20,2.66],CARBON_D]
+  ]),
+  [[-.62,.145,2.62],[.62,.145,2.62],[.52,.115,2.76],[-.52,.115,2.76],CARBON_D],
+  [[-.98,.13,2.43],[-.73,.14,2.43],[-.52,.12,2.67],[-.88,.12,2.67],[.045,.052,.065]],
+  [[.98,.13,2.43],[.73,.14,2.43],[.52,.12,2.67],[.88,.12,2.67],[.045,.052,.065]],
+
+  /* Canopy glass: subtle glazing reflections, ceramic edge frit,
+     center roof spine, rear-view camera and dark cockpit volume. */
+  [[-.30,.86,.89],[.30,.86,.89],[.25,.965,.54],[-.25,.965,.54],[.08,.12,.18]],
+  [[-.29,.875,.86],[.29,.875,.86],[.24,.955,.55],[-.24,.955,.55],[.025,.045,.075]],
+  [[-.28,.96,.51],[.28,.96,.51],[.32,.84,-.68],[-.32,.84,-.68],[.02,.035,.06]],
+  ['T',[[-.38,.67,1.20],[-.31,.89,.82],[-.25,1.015,.43]],.012,[.32,.36,.42],7],
+  ['T',[[.38,.67,1.20],[.31,.89,.82],[.25,1.015,.43]],.012,[.32,.36,.42],7],
+  [0,.86,.05,.46,.035,1.42,[.018,.025,.04]],
+  [0,.89,-.30,.26,.025,.42,[.045,.055,.07]],
+  [-.16,.89,-.22,.025,.018,.32,[.30,.33,.38]],
+  [.16,.89,-.22,.025,.018,.32,[.30,.33,.38]],
+  /* two sculpted side mirrors */
+  ...[-1,1].flatMap(sx=>[
+    [sx*.54,.77,.73,.16,.09,.22,CARBON_D],
+    [sx*.61,.77,.76,.12,.065,.15,[.10,.13,.17]],
+    ['T',[[sx*.55,.75,.80],[sx*.66,.77,.84]],.012,[.45,.50,.57],7]
+  ]),
+
+  /* Door outline, flush handle, charging/maintenance flap,
+     sill fasteners and fine side blade highlights. */
+  ...[-1,1].flatMap(sx=>[
+    ['T',[[sx*.925,.48,.65],[sx*.945,.47,.20],[sx*.95,.47,-.45],[sx*.94,.44,-.95]],.009,[.32,.35,.40],6],
+    ['T',[[sx*.94,.42,-.98],[sx*.96,.38,-1.36],[sx*.91,.34,-1.73]],.010,[.20,.23,.28],6],
+    [sx*.955,.62,-.10,.018,.035,.20,[.40,.44,.50]],
+    [sx*.965,.57,-.10,.012,.012,.11,[.75,.78,.82]],
+    [sx*.955,.33,-1.38,.018,.018,.22,[.38,.42,.48]],
+    /* side intake inner strakes */
+    ...[0,1,2].map(i=>[
+      sx*(.93+i*.018),.43-i*.035,-.52-i*.13,.018,.035,.52,[.20,.23,.27]
+    ]),
+    /* sill carbon laminate and exposed fasteners */
+    [[sx*.92,.17,.72],[sx*.99,.17,.68],[sx*.98,.15,-1.75],[sx*.91,.15,-1.72],CARBON_D],
+    ...[-1.35,-.95,-.55,-.15,.25,.60].map(z=>[
+      'C',sx*.985,.19,z,.012,.012,'x',[.58,.62,.68],8
+    ]),
+    /* rear quarter cooling outlet mesh slats */
+    ...[0,1,2,3].map(i=>[
+      sx*(.91+i*.018),.55,-1.58+i*.10,.018,.14,.045,[.12,.14,.17]
+    ])
+  ]),
+
+  /* Rear deck: individual cooling louvres, vent apertures,
+     illuminated Y-shaped tail signatures and exhaust outlets. */
+  ...[-.48,-.32,-.16,0,.16,.32,.48].map(dx=>
+    [dx,.835,-1.43,.035,.022,.76,[.22,.24,.28]]
+  ),
+  ...[-1,1].flatMap(sx=>[
+    [[sx*.18,.72,-1.92],[sx*.60,.65,-2.18],[sx*.78,.62,-2.28],[sx*.38,.70,-2.03],CARBON_D],
+    ['T',[[sx*.48,.69,-2.27],[sx*.66,.72,-2.30],[sx*.79,.69,-2.25]],.018,RED_LAMP,8],
+    ['T',[[sx*.72,.67,-2.26],[sx*.61,.60,-2.34],[sx*.52,.57,-2.39]],.014,[1,.22,.12],7],
+    ['C',sx*.69,.31,-2.42,.105,.08,'z',[.10,.12,.15],20],
+    ['C',sx*.69,.31,-2.47,.066,.035,'z',[.42,.46,.52],20],
+    ['C',sx*.69,.31,-2.49,.038,.02,'z',[.025,.03,.04],16],
+    [[sx*.82,.22,-2.42],[sx*.92,.22,-2.42],[sx*.86,.36,-2.23],[sx*.76,.34,-2.23],CARBON_D]
+  ]),
+  /* diffuser fins with beveled-looking layered edges */
+  ...[-.78,-.52,-.26,0,.26,.52,.78].map(x=>
+    [x,.22,-2.40,.045,.25,.42,CARBON_D]
+  ),
+  [[-.90,.16,-2.43],[.90,.16,-2.43],[.78,.13,-2.60],[-.78,.13,-2.60],CARBON_D],
+  [0,.52,-2.42,1.18,.035,.04,[.20,.23,.28]],
+
+  /* Carbon roof antenna, rear camera and subtle badge hardware. */
+  [0,1.075,-.78,.10,.035,.12,CARBON_D],
+  [0,1.10,-.83,.035,.04,.045,[.20,.23,.27]],
+  /* Lamborghini nose badge: seated directly on the upper hood skin, not floating above the nose. */
+  [0,.405,2.18,.055,.012,.020,[.65,.68,.72]],
+
+  /* Orange turbine wheels with open spokes and restrained center caps */
+  ...[-1,1].flatMap(sx=>[-1.42,1.42].flatMap(sz=>[
+    ['C',sx*1.00,.36,sz,.375,.26,'x',TYRE,32],
+    ['C',sx*1.145,.36,sz,.315,.035,'x',[.035,.04,.05],32],
+    ['C',sx*1.17,.36,sz,.278,.026,'x',[.012,.016,.024],32],
+    ['T',Array.from({length:41},(_,i)=>{
+      const a=i/40*Math.PI*2,r=.296;
+      return [sx*1.19,.36+Math.cos(a)*r,sz+Math.sin(a)*r];
+    }),.020,ORANGE_BRIGHT,8],
+    ['T',Array.from({length:41},(_,i)=>{
+      const a=i/40*Math.PI*2,r=.252;
+      return [sx*1.195,.36+Math.cos(a)*r,sz+Math.sin(a)*r];
+    }),.010,[.60,.64,.70],7],
+    ...Array.from({length:12},(_,i)=>{
+      const a=i/12*Math.PI*2;
+      const r0=.065,r1=.238;
+      const y0=.36+Math.cos(a)*r0,z0=sz+Math.sin(a)*r0;
+      const y1=.36+Math.cos(a+.13)*r1,z1=sz+Math.sin(a+.13)*r1;
+      return ['T',[[sx*1.205,y0,z0],[sx*1.205,(y0+y1)*.5,(z0+z1)*.5],[sx*1.205,y1,z1]],.018,[.36,.39,.44],7];
+    }),
+    ['C',sx*1.21,.36,sz,.052,.025,'x',[.16,.17,.19],16]
+  ]))
+]; 
+
+  return {g63:()=>buildMesh(CD_G63,[-1,-1,-1]),lamborghini:()=>buildMesh(CD_LAMBO,[-1,-1,-1])}})();
+  return _VM[t]=mk[t]()};
+  function drawCarMesh(c){const m=_vmGet(c.type),a=c.yaw,s=Math.sin(a),k=Math.cos(a),q=c.s||1;
+   gl.uniformMatrix4fv(uM,false,new Float32Array([k*q,0,-s*q,0,0,q,0,0,s*q,0,k*q,0,c.x,c.y||0,c.z,1]));gl.bindTexture(gl.TEXTURE_2D,whiteTex);fitU(null);
+   for(const p of m){gl.bindBuffer(gl.ARRAY_BUFFER,p.b);meshPtr();const pc=p.c[0]<0?c.c:p.c;gl.uniform4f(uC,pc[0],pc[1],pc[2],1);gl.drawArrays(gl.TRIANGLES,0,p.n)}
+   gl.bindBuffer(gl.ARRAY_BUFFER,cubeBuf);meshPtr();gl.bindTexture(gl.TEXTURE_2D,whiteTex)}
+  /* ===== Driving controls: throttle/brake buttons, arrows, steering wheel (mobile) ===== */
+  (()=>{const g=id=>document.getElementById(id),bv=g('bv');if(!bv)return;const par=bv.parentNode;
+   const mk=(id,k,txt,st)=>{const e=document.createElement('div');e.className='b';e.id=id;e.dataset.k=k;e.innerHTML=txt;e.style.cssText='display:none;z-index:6;'+st;par.appendChild(e);return e};
+   const thr=mk('b-thr','THR','▲<br>GAS','right:150px;bottom:96px;width:62px;height:62px;background:rgba(60,200,90,.4)');
+   const brk=mk('b-brk','BRK','▼<br>BRAKE','right:150px;bottom:20px;width:62px;height:62px;background:rgba(230,60,60,.45)');
+   const sl=mk('b-stl','STL','◀','left:18px;bottom:28px;width:70px;height:70px;font-size:26px');
+   const sr=mk('b-str','STR','▶','left:104px;bottom:28px;width:70px;height:70px;font-size:26px');
+   const w=document.createElement('div');w.id='b-wheel';w.style.cssText='display:none;position:absolute;z-index:6;left:24px;bottom:14px;width:130px;height:130px;border-radius:50%;border:12px solid rgba(255,255,255,.6);box-sizing:border-box;pointer-events:auto;touch-action:none;background:radial-gradient(circle,rgba(255,255,255,.55) 0 14%,transparent 15%),linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) center/100% 10px no-repeat,linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.5)) center bottom/10px 50% no-repeat;box-shadow:0 4px 12px rgba(0,0,0,.35)';par.appendChild(w);
+   let ang=0,a0=0,act=-1;const cen=()=>{const r=w.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},ga=t=>{const c=cen();return Math.atan2(t.clientY-c[1],t.clientX-c[0])};
+   const setA=v=>{ang=Math.max(-1.75,Math.min(1.75,v));stv=ang/1.75;w.style.transform='rotate('+ang+'rad)'};
+   w.addEventListener('touchstart',e=>{e.preventDefault();e.stopPropagation();const t=e.changedTouches[0];act=t.identifier;a0=ga(t)-ang;w.style.transition='none'},{passive:false});
+   w.addEventListener('touchmove',e=>{e.preventDefault();e.stopPropagation();for(const t of e.changedTouches)if(t.identifier===act){let d=ga(t)-a0;d=Math.atan2(Math.sin(d),Math.cos(d));setA(d)}},{passive:false});
+   const wend=e=>{e.stopPropagation();for(const t of e.changedTouches)if(t.identifier===act){act=-1;w.style.transition='transform .15s';setA(0)}};
+   w.addEventListener('touchend',wend);w.addEventListener('touchcancel',wend);
+   const bt=g('b-drvctl'),MODES=['joy','arrows','wheel'],NM={joy:'Joystick',arrows:'Arrows',wheel:'Steering Wheel'};
+   const syncB=()=>{if(bt)bt.textContent=NM[SAVE.drvCtl||'joy']};
+   if(bt){bt.onclick=()=>{const i=MODES.indexOf(SAVE.drvCtl||'joy');SAVE.drvCtl=MODES[(i+1)%3];save();syncB()};syncB()}
+   setInterval(()=>{const on=!!(touch&&me&&me.car&&me.dead<=0&&!paused),m=SAVE.drvCtl||'joy',d=x=>x?'flex':'none';
+    thr.style.display=brk.style.display=d(on);sl.style.display=sr.style.display=d(on&&m=='arrows');w.style.display=on&&m=='wheel'?'block':'none';
+    if(!on||m!='wheel'){if(ang){setA(0)}}if(!on){keys.THR=keys.BRK=keys.STL=keys.STR=0}if(m!='wheel')stv=0},120)})();
+  function carDraw(c){if(c.type==='g63'||c.type==='lamborghini')return drawCarMesh(c);const a=c.yaw,s=Math.sin(a),k=Math.cos(a),q=c.s||1,Y=c.y||0;const _pt=ACTIVE_TEX;if(SKIN_TEX.vehicle)ACTIVE_TEX=SKIN_TEX.vehicle;for(const e of CAR_SHAPES[c.type||'car']){const ox=e[0],oy=e[1],oz=e[2],col=e[6]==='b'?c.c:e[6];if(e.length>7&&(e[7]||e[8]||e[9]))boxR(c.x+(ox*k+oz*s)*q,oy*q+Y,c.z+(-ox*s+oz*k)*q,a,e[7],e[8],e[9],e[3]*q,e[4]*q,e[5]*q,col);else box(c.x+(ox*k+oz*s)*q,oy*q+Y,c.z+(-ox*s+oz*k)*q,a,e[3]*q,e[4]*q,e[5]*q,col)}ACTIVE_TEX=_pt}
 
   /* ===== Drop plane: a four-engine high-wing military transport built from smooth meshes ===== */
   let PLANE=null;const buildPlane=()=>{const G={};
@@ -877,14 +1556,22 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
    for(let i=0;i<4;i++){const ang=i/4*6.283+.78,lx=cx+Math.sin(ang)*1.05,lz=cz+Math.cos(ang)*1.05;box(lx,(top+cy+1.5)/2,lz,0,.045,Math.max(.2,top-cy-1.9),.045,[.12,.12,.13])}}
   function exitCar(c){const v=c.car;if(!v)return;c.car=null;v.dr=null;v.y=0;c.x=v.x+Math.cos(v.yaw)*2.4;c.z=v.z-Math.sin(v.yaw)*2.4;c.y=0;if(hit(c.x,c.z,0)){c.x=v.x;c.z=v.z+3}for(const b of P)if(b.rd===v)b.rd=null}
   function enterCar(c){if(c.car)return exitCar(c);let b=null,bd=5;for(const v of CARS){const d=Math.hypot(v.x-c.x,v.z-c.z);if(d<bd&&!v.dr){bd=d;b=v}}if(!b)return;c.car=b;b.dr=c;const cap=VCAP[b.type||'car']!=null?VCAP[b.type||'car']:7;let n=0;for(const o of P)if(!mode&&o!==c&&!o.isP&&o.team===c.team&&o.dead<=0&&n<cap&&Math.hypot(o.x-b.x,o.z-b.z)<30){o.rd=b;n++}}
-    function drive(c,ax,ay,dt){const v=c.car,jet=v.type=='jet',boost=(c.isP&&keys.ShiftLeft&&ay>0)?1.45:1;
+    let cruise=1,stv=0;
+    function drive(c,ax,ay,dt){const v=c.car,jet=v.type=='jet';
+     if(c.isP){const cl1=x=>Math.max(-1,Math.min(1,x));ax=cl1(ax+stv+(keys.STR?1:0)-(keys.STL?1:0));
+      let br=!!keys.BRK;
+      if(autoRun){br=br||!!keys.KeyS||jy>.6;cruise=Math.max(0,Math.min(1,cruise+((keys.THR?.9:0)-(br?1.8:0))*dt));ay=cruise;
+       let d=yaw-v.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));ax=cl1(ax-d*2.4)}
+      else{cruise=1;if(keys.THR)ay=Math.max(ay,1)}
+      if(br){ay=0;v.v*=Math.max(0,1-dt*4.5)}}
+     const boost=(c.isP&&keys.ShiftLeft&&ay>0)?1.45:1;
    v.boost=boost>1?1:0;
    v.v+=(ay*(jet?38:26)*v.m*boost-v.v)*Math.min(1,dt*(ay?1.4:.8));v.yaw-=ax*dt*(jet?1.5:1.9)*Math.min(1,Math.abs(v.v)/8)*(v.v<0?-1:1);
 
    const sx=Math.sin(v.yaw),sz=Math.cos(v.yaw),nx=v.x+sx*v.v*dt,nz=v.z+sz*v.v*dt;
    if(jet){const spd=Math.abs(v.v);v.y=Math.max(0,Math.min(65,(v.y||0)+(c.isP?(keys.J?dt*14:spd>14?dt*8:-dt*10):(c.vT<8&&spd>14?dt*8:-dt*10))));v.x=nx;v.z=nz}
    else if(hit(nx,nz,0)||hit(nx+sx*1.6,nz+sz*1.6,0))v.v*=-.35;else{v.x=nx;v.z=nz}
-   c.x=v.x;c.z=v.z;c.y=v.y||0;c.vy=0;if(c.isP)yaw+=(v.yaw-yaw)*Math.min(1,dt*3);
+   c.x=v.x;c.z=v.z;c.y=v.y||0;c.vy=0;if(c.isP&&!autoRun)yaw+=(v.yaw-yaw)*Math.min(1,dt*3);
    if(!jet||v.y<2.5){const sz=v.s||1,dir=v.v<0?-1:1,fx=v.x+sx*dir*1.5*sz,fz=v.z+Math.cos(v.yaw)*dir*1.5*sz,sp=Math.abs(v.v);
     for(const q of P){if(q===c||q.dead>0||q.car||q.rd===v||q.dropPh||(!mode&&q.team===c.team))continue;q.rtT=(q.rtT||0)-dt;
      if(q.rtT<=0&&sp>4&&Math.min(Math.hypot(q.x-v.x,q.z-v.z),Math.hypot(q.x-fx,q.z-fz))<1.8*sz+.6&&Math.abs(q.y-(v.y||0))<2.5){q.rtT=.8;dmg(q,c,Math.round(Math.min(100,sp*3.2*sz)),0,[q.x,q.y+1,q.z]);if(!q.net)mv(q,sx*dir*1.5,Math.cos(v.yaw)*dir*1.5)}}}}
@@ -1014,6 +1701,10 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
   const mM=new Float32Array(16),_bs=new Float32Array(16),uHT=gl.getUniformLocation(pg,'uHT');let FAR=false;
   {const bt=gl.bindTexture.bind(gl);let cur;gl.bindTexture=(a,t)=>{if(t!==cur){cur=t;bt(a,t)}}}
   function box(x,y,z,ry,sx,sy,sz,c,a){const s=Math.sin(ry),k=Math.cos(ry),m=mM;m[0]=k*sx;m[1]=0;m[2]=-s*sx;m[3]=0;m[4]=0;m[5]=sy;m[6]=0;m[7]=0;m[8]=s*sz;m[9]=0;m[10]=k*sz;m[11]=0;m[12]=x;m[13]=y;m[14]=z;m[15]=1;gl.uniformMatrix4fv(uM,false,m);if(ACTIVE_TEX){fitU(ACTIVE_TEX);gl.bindTexture(gl.TEXTURE_2D,ACTIVE_TEX);gl.uniform4f(uC,1,1,1,a===undefined?GA:a);gl.uniform3f(uBc,c?c[0]:1,c?c[1]:1,c?c[2]:1)}else{fitU(null);gl.bindTexture(gl.TEXTURE_2D,whiteTex);gl.uniform4f(uC,c[0],c[1],c[2],a===undefined?GA:a)}shape(sx,sy,sz,c)}
+  function boxR(x,y,z,ry,p,r,d,sx,sy,sz,c,a){const s=Math.sin(ry),k=Math.cos(ry),m=mM,cp=Math.cos(p||0),sp=Math.sin(p||0),cr=Math.cos(r||0),sr=Math.sin(r||0),cd=Math.cos(d||0),sd=Math.sin(d||0),
+   W=(a0,a1,a2)=>{const l0=a0*cd+a2*sd,l2=-a0*sd+a2*cd;return[l0*k+l2*s,a1,-l0*s+l2*k]},A=W(cr,sr,0),B=W(-cp*sr,cp*cr,sp),C=W(sp*sr,-sp*cr,cp);
+   m[0]=A[0]*sx;m[1]=A[1]*sx;m[2]=A[2]*sx;m[3]=0;m[4]=B[0]*sy;m[5]=B[1]*sy;m[6]=B[2]*sy;m[7]=0;m[8]=C[0]*sz;m[9]=C[1]*sz;m[10]=C[2]*sz;m[11]=0;m[12]=x;m[13]=y;m[14]=z;m[15]=1;
+   gl.uniformMatrix4fv(uM,false,m);if(ACTIVE_TEX){fitU(ACTIVE_TEX);gl.bindTexture(gl.TEXTURE_2D,ACTIVE_TEX);gl.uniform4f(uC,1,1,1,a===undefined?GA:a);gl.uniform3f(uBc,c?c[0]:1,c?c[1]:1,c?c[2]:1)}else{fitU(null);gl.bindTexture(gl.TEXTURE_2D,whiteTex);gl.uniform4f(uC,c[0],c[1],c[2],a===undefined?GA:a)}shape(sx,sy,sz,c)}
   const norm=v=>{const l=Math.hypot(v[0],v[1],v[2])||1;return[v[0]/l,v[1]/l,v[2]/l]};
   function mul(a,b){const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
   function persp(fv,a,n,f){const t=1/Math.tan(fv/2);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0])}
@@ -1348,9 +2039,9 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
   if($('skst_dl'))$('skst_dl').onclick=exportSkinnedGame;
   loadSavedSkins();
   const tcol=c=>{if(c.meta&&c.meta.outfit)return c.meta.outfit;if(c.isP){const o=PM[SAVE.eq.O];if(o&&SAVE.perks[o.id])return o.col;return CH[SAVE.eq.C].col}if(c.meta&&c.meta.ch&&CH[c.meta.ch])return CH[c.meta.ch].col;return pal[(mode?c.i:c.team)%8]};
-  function gloo(c){if(c.gl<1||c.gc>0||c.dead>0)return;c.gl--;c.gc=1.2;const s=Math.sin(c.yaw),k=Math.cos(c.yaw),nx=c.x+s*2.6,nz=c.z+k*2.6,fy=fl(nx,nz,c.y)+1.2;
+  function gloo(c){if(c.gl<1||c.gc>0||c.dead>0)return;let _act=0;for(const _b of W)if(_b.own===c.i&&_b.life!==undefined&&_b.hp>0)_act++;if(_act>=CFG.glooMax){if(c.isP){feed.push({s:'🧱 Max '+CFG.glooMax+' gel walls active — wait for one to break',t:2.5});if(feed.length>4)feed.shift();c.gc=.4}return}c.gl--;c.gc=CFG.glooCd;const s=Math.sin(c.yaw),k=Math.cos(c.yaw),nx=c.x+s*2.6,nz=c.z+k*2.6,fy=fl(nx,nz,c.y)+1.2;
    const gsk=(c.isP&&SAVE.eq.L&&SAVE.perks[SAVE.eq.L])?SAVE.eq.L:(c.meta&&c.meta.glooSkin)||'';
-     W.push({x:nx,y:fy,z:nz,w:4.4,h:2.4,l:.5,ry:c.yaw,c:gsk?[1,1,1]:[.5,.85,1],a:gsk?.96:.55,hp:CFG.glooHp,life:CFG.glooLife,tm:c.team,gsk});if(c.isP){addBountyProg('gl',1);snd(400,.15,.1,'sine');if(typeof netGloo==='function')netGloo(W[W.length-1])}}
+     W.push({x:nx,y:fy,z:nz,w:4.4,h:2.4,l:.5,ry:c.yaw,c:gsk?[1,1,1]:[.5,.85,1],a:gsk?.96:.55,hp:CFG.glooHp,life:CFG.glooLife,tm:c.team,own:c.i,gsk});if(c.isP){addBountyProg('gl',1);snd(400,.15,.1,'sine');if(typeof netGloo==='function')netGloo(W[W.length-1])}}
 
   const can=(c,k)=>c.inv.some(s=>s.k==k)||c.inv.filter(s=>WP[s.k].g==WP[k].g).length<LIM[WP[k].g];
   function kit(c){const mel=(c.meta&&c.meta.melee)||(c.isP&&SAVE.eq.Y=='y_scythe'&&SAVE.perks.y_scythe?'scythe':c.i%3==1?'scythe':'sword');c.inv=[{k:'smg',a:40,l:0},{k:mel,a:0,l:0}];c.cur=0;c.rl=0}
@@ -1402,7 +2093,7 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
   }
   function shoot(c,dir,sp){const s=c.inv[c.cur],w=WP[s.k],o=[c.x,c.y+1.6,c.z],sa=(c.isP&&scope&&w.sc)?0:sp;
    const muz=[c.x+Math.sin(c.yaw)*.65-Math.cos(c.yaw)*.22,c.y+1.45,c.z+Math.cos(c.yaw)*.65+Math.sin(c.yaw)*.22];
-      for(let i=0;i<w.p;i++){const e=sa+w.sp,d=norm([dir[0]+(R()-.5)*e,dir[1]+(R()-.5)*e,dir[2]+(R()-.5)*e]),h=ray(o,d,w.rg,c,true,c.team);
+      for(let i=0;i<w.p;i++){const e=sa+w.sp,d=norm([dir[0]+(R()-.5)*e,dir[1]+(R()-.5)*e,dir[2]+(R()-.5)*e]),h=ray(o,d,w.rg,c,true,c.team);let thru=0;if(h&&h.c)for(const _b of along(o,d,h.t)){if(_b.tm!==undefined&&_b.tm===c.team&&_b.life!==undefined){const _t=rayBox(o,d,_b);if(_t>=0&&_t<h.t){thru=1;break}}}
     for(const v of CARS){if(v.hp>0&&raySph(o,d,[v.x,(v.y||0)+.9,v.z],1.7*(v.s||1))>=0){v.hp-=w.d;if(v.hp<=0){v.hp=0;if(v.dr)exitCar(v.dr);boomx({x:v.x,y:v.y||0,z:v.z,o:c,barrel:1})}break}}
 
     const endPt=h?h.pt:[o[0]+d[0]*Math.min(w.rg,70),o[1]+d[1]*Math.min(w.rg,70),o[2]+d[2]*Math.min(w.rg,70)];
@@ -1413,7 +2104,7 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
           const sa2=R()*6.283,ss=1.8+R()*3.8;
           Sp.push({x:h.pt[0],y:h.pt[1],z:h.pt[2],vx:Math.cos(sa2)*ss,vy:1.5+R()*3,vz:Math.sin(sa2)*ss,s:h.c?.13:.11,g:16,k:'spark',l:.18+R()*.1,ml:.28});
          }
-         if(h.c)dmg(h.c,c,w.d*(1+.2*s.l)*(c.isP?CFG.dmgX:1)*(h.hd?CFG.headX*(w.hx||1):1),h.hd,h.pt);
+         if(h.c)dmg(h.c,c,w.d*(thru?CFG.glooThru:1)*(1+.2*s.l)*(c.isP?CFG.dmgX:1)*(h.hd?CFG.headX*(w.hx||1):1),h.hd,h.pt);
          else if(h.pet)petHit(w.d);
          else if(h.b&&h.b.hp){h.b.hp-=w.d;if(h.b.barrel&&h.b.hp<=0){h.b.hp=0;const ang=R()*6.283,spd=4+R()*5;WRECKS.push({x:h.b.x,y:h.b.y,z:h.b.z,vx:Math.cos(ang)*spd,vy:7.5+R()*4.5,vz:Math.sin(ang)*spd,rx:0,ry:R()*6.283,rz:0,vrx:(R()-.5)*14,vry:(R()-.5)*10,vrz:(R()-.5)*14,landed:0,smokeT:0,t:28});boomx({x:h.b.x,y:h.b.y,z:h.b.z,o:c,barrel:1})}else if(c.isP&&h.b.gid&&typeof netWallHit==='function')netWallHit(h.b,w.d)}
         }}
@@ -1650,7 +2341,7 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
    if(kind=='ts'){fx=fz=0}const ox=c.x,oz=c.z;if(c.rd){c.x=c.rd.x+Math.cos(c.rd.yaw)*(.9+(c.i&1)*.4);c.z=c.rd.z-Math.sin(c.rd.yaw)*.9;c.y=c.rd.y||0}else mv(c,fx*sp*dt,fz*sp*dt);const m=Math.hypot(c.x-ox,c.z-oz);c.mv=Math.min(1,m/(sp*dt)||0);
    if(m<sp*dt*.3&&(fx||fz)){c.bt+=dt;if(c.bt>.35){c.av=.9;c.avs=R()<.5?-1:1;c.bt=0;if(c.gr)c.vy=8}}else c.bt=0}
 
-  function player(c,dt){if(c.dead>0&&(kind=='dm'||kind=='ffat')){specUpdate(dt);return}cam();if(c.dropPh){dropPlayerCtl(c,dt);return}if(c.down){let ax=(keys.KeyD?1:0)-(keys.KeyA?1:0)+jx,ay=(keys.KeyW?1:0)-(keys.KeyS?1:0)-jy;const l=Math.hypot(ax,ay);if(l>1){ax/=l;ay/=l}const s=Math.sin(yaw),k=Math.cos(yaw);mv(c,(s*ay-k*ax)*1.3*dt,(k*ay+s*ax)*1.3*dt);c.yaw=yaw;c.mv=Math.min(1,l)*.4;return}updLock(c);if(c.dead>0)autoRun=0;let ax=(keys.KeyD?1:0)-(keys.KeyA?1:0)+jx,ay=(keys.KeyW?1:0)-(keys.KeyS?1:0)-jy;if(autoRun){if(keys.KeyS||jy>.6)autoRun=0;else ay=Math.max(ay,1)}const l=Math.hypot(ax,ay);if(l>1){ax/=l;ay/=l}
+  function player(c,dt){if(c.dead>0&&(kind=='dm'||kind=='ffat')){specUpdate(dt);return}cam();if(c.dropPh){dropPlayerCtl(c,dt);return}if(c.down){let ax=(keys.KeyD?1:0)-(keys.KeyA?1:0)+jx,ay=(keys.KeyW?1:0)-(keys.KeyS?1:0)-jy;const l=Math.hypot(ax,ay);if(l>1){ax/=l;ay/=l}const s=Math.sin(yaw),k=Math.cos(yaw);mv(c,(s*ay-k*ax)*1.3*dt,(k*ay+s*ax)*1.3*dt);c.yaw=yaw;c.mv=Math.min(1,l)*.4;return}updLock(c);if(c.dead>0)autoRun=0;let ax=(keys.KeyD?1:0)-(keys.KeyA?1:0)+jx,ay=(keys.KeyW?1:0)-(keys.KeyS?1:0)-jy;if(autoRun){if(!c.car&&(keys.KeyS||jy>.6))autoRun=0;else ay=Math.max(ay,1)}const l=Math.hypot(ax,ay);if(l>1){ax/=l;ay/=l}
       if(c.slide>0){
     c.slide-=dt;c.cr=1;
     mv(c,Math.sin(c.slideYaw)*CFG.sprint*1.38*dt,Math.cos(c.slideYaw)*CFG.sprint*1.38*dt);
@@ -1724,7 +2415,7 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
     if(PET&&me.dead<=0&&Math.hypot(PET.x,PET.z)>SZ.r){PET.zt=(PET.zt||0)+dt;if(PET.zt>=1.5){PET.zt=0;petHit(12)}}}
    if(pull){let d=pull.yaw-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));const k=Math.min(1,dt*16);yaw+=d*k;pitch=cl(pitch+(pull.pitch-pitch)*k);pull.t-=dt;if(pull.t<=0)pull=null}
    if(me.down)autoRun=0;if(me.down){keys.G=keys.X=keys.E=keys.N=keys.C=keys.B=keys.Z=keys.M=keys.R=keys.F=0;for(let i=0;i<5;i++)keys['W'+i]=0}
-      if(me.dropPh)keys.G=keys.X=keys.E=keys.N=keys.C=keys.B=keys.Z=keys.M=keys.RUN=0;if(keys.RUN){keys.RUN=0;autoRun^=1}if(keys.MP){keys.MP=0;bigmap^=1;document.body.classList.toggle('bm',!!bigmap)}if(keys.G){keys.G=0;gloo(me)}if(keys.P){keys.P=0;paused=!(typeof netLive==='function'&&netLive());menu(1);return}if(keys.X){keys.X=0;dropW(me)}if(keys.E){keys.E=0;if(me.dead<=0){if(me.rd){const v=me.rd;me.rd=null;me.liftT=Date.now()+5000;me.x=v.x+Math.cos(v.yaw)*2.4;me.z=v.z-Math.sin(v.yaw)*2.4;me.y=0;if(hit(me.x,me.z,0)){me.x=v.x;me.z=v.z}}else enterCar(me)}}if(keys.V){keys.V=0;respawnBtn()}if(keys.T){keys.T=0;const q=$('cm');q.style.display=q.style.display=='flex'?'none':'flex'}for(const k of 'YUI')if(keys[k]){keys[k]=0;comm(k)}if(keys.NT){keys.NT=0;me.smokeMode=!me.smokeMode;feed.push({s:me.smokeMode?'💨 Throwables: SMOKE GRENADE':'💣 Throwables: FRAG GRENADE',t:3});snd(620,.08,.07,'sine')}if(keys.N){keys.N=0;nade(me,D)}
+      if(me.dropPh)keys.G=keys.X=keys.E=keys.N=keys.C=keys.B=keys.Z=keys.M=keys.RUN=0;if(keys.RUN){keys.RUN=0;autoRun^=1}if(keys.MP){keys.MP=0;bigmap^=1;document.body.classList.toggle('bm',!!bigmap)}if(keys.G){keys.G=0;gloo(me)}if(keys.P){keys.P=0;paused=!(typeof netLive==='function'&&netLive());menu(1);return}if(keys.X){keys.X=0;dropW(me)}if(keys.E){keys.E=0;if(me.dead<=0){if(me.rd){const v=me.rd;me.rd=null;me.liftT=Date.now()+5000;me.x=v.x+Math.cos(v.yaw)*2.4;me.z=v.z-Math.sin(v.yaw)*2.4;me.y=0;if(hit(me.x,me.z,0)){me.x=v.x;me.z=v.z}}else enterCar(me)}}if(keys.V){keys.V=0;respawnBtn()}if(keys.T){keys.T=0;const q=$('cm');q.style.display=q.style.display=='flex'?'none':'flex'}for(const k of 'YUI')if(keys[k]){keys[k]=0;comm(k);$('cm').style.display='none'}if(keys.NT){keys.NT=0;me.smokeMode=!me.smokeMode;feed.push({s:me.smokeMode?'💨 Throwables: SMOKE GRENADE':'💣 Throwables: FRAG GRENADE',t:3});snd(620,.08,.07,'sine')}if(keys.N){keys.N=0;nade(me,D)}
 if(keys.C){keys.C=0;if(!me.cr&&me.gr&&!me.car&&(keys.ShiftLeft||autoRun)&&me.mv>.5){me.slide=.42;me.slideYaw=yaw;me.cr=1;snd(240,.14,.07,'sine')}else{me.slide=0;me.cr^=1}}
 if(keys.B){keys.B=0;usePow(me)}if(keys.Z){keys.Z=0;if(WP[me.inv[me.cur].k].sc)scope^=1}for(let i=0;i<5;i++)if(keys['W'+i]){keys['W'+i]=0;if(me.inv[i]){me.cur=i;me.rl=0}}if(!WP[me.inv[me.cur].k].sc||me.dead>0)scope=0;if(keys.M){keys.M=0;med(me)}if(keys.R){keys.R=0;if(me.inv[me.cur].a<WP[me.inv[me.cur].k].m&&me.rl<=0&&!SURV())me.rl=1.4}
 
@@ -1746,6 +2437,9 @@ if(keys.B){keys.B=0;usePow(me)}if(keys.Z){keys.Z=0;if(WP[me.inv[me.cur].k].sc)sc
    ARMORS=ARMORS.filter(ar=>!ar.dd);
    if(PET&&me.dead<=0)petUpd(dt);
 
+      if(!edit&&me){const _bv=$('bv'),_bx=$('bx');
+    if(_bv){let nv=!!(me.car||me.rd);if(!nv)for(const v of CARS){if(!v.dr&&Math.hypot(v.x-me.x,v.z-me.z)<5){nv=true;break}}_bv.classList.toggle('ctxh',!nv)}
+    if(_bx){const _w=me.inv&&me.inv[me.cur];_bx.classList.toggle('ctxh',!(_w&&WP[_w.k]&&!WP[_w.k].melee&&!me.car))}}
       {const pb=$('pick-btn');
     if(pb&&me&&me.dead<=0&&!me.dropPh){
      let nearL=null,bd=CFG.pick+.4;
@@ -2538,7 +3232,22 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
    menu(0);if(!csOpen)lock();
   }
 
-  $('play').onclick=()=>{if(typeof netSoloGate==='function'&&netSoloGate())return;startConfiguredMatch(null)};
+  function quickFill(go){
+   const k=KINDS[selM];
+   if(sessionStorage.getItem('zmode')!=='online'||!['dm','ffa','ffat','duel'].includes(k)||(typeof netLive==='function'&&netLive()))return go();
+   let ov=$('qfov');
+   if(!ov){ov=document.createElement('div');ov.id='qfov';ov.style.cssText='position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:rgba(6,10,22,.88);color:#fff;font:700 16px system-ui,sans-serif;text-align:center;padding:20px';
+    ov.innerHTML='<div style="font-size:13px;letter-spacing:2px;opacity:.7">MATCHMAKING</div><div id="qft" style="font-size:22px;font-weight:900"></div><div id="qfb" style="width:min(320px,80vw);height:10px;border-radius:6px;background:#1e293b;overflow:hidden"><i id="qfi" style="display:block;height:100%;width:0;background:#38bdf8"></i></div><div id="qfs" style="opacity:.85;font-size:14px"></div><button class="o" id="qfc" style="margin-top:8px">Cancel</button>';
+    document.body.appendChild(ov)}
+   const total=k=='duel'?2:k=='dm'?8:k=='ffat'?8:12,wait=10+Math.floor(Math.random()*6),real=Math.min(total-1,+((($('cnt_'+(k=='ffat'?'ffa':k))||{}).textContent)||0)||0);
+   let t=wait,iv=0;
+   const draw=()=>{const found=Math.min(total,1+real+Math.round((wait-t)/wait*(total-1-real)));
+    $('qft').textContent='Finding players… '+found+'/'+total;$('qfi').style.width=((wait-t)/wait*100)+'%';
+    $('qfs').textContent=(real?real+' real player'+(real>1?'s':'')+' online · ':'')+'Open slots fill with bots in '+t+'s'};
+   const stop=()=>{clearInterval(iv);ov.style.display='none'};
+   $('qfc').onclick=stop;ov.style.display='flex';draw();
+   iv=setInterval(()=>{if(ov.style.display!=='flex'){clearInterval(iv);return}t--;if(t<=0){stop();go();return}draw()},1000)}
+  $('play').onclick=()=>{if(typeof netSoloGate==='function'&&netSoloGate())return;quickFill(()=>startConfiguredMatch(null))};
   $('resume').onclick=()=>{paused=false;menu(0);lock()};
   $('nm').value=SAVE.name;
   $('nm').addEventListener('input',()=>{SAVE.name=($('nm').value.trim()||'You').slice(0,14);save();if(typeof onLocalProfileChanged==='function')onLocalProfileChanged()});
