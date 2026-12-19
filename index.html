@@ -3291,7 +3291,9 @@ if(c.dead<=0&&c.bush>0&&c.pk=='shield'&&Math.abs(c.x-cx)<cull&&Math.abs(c.z-cz)<
   /* ---------- input & menu ---------- */
     bkm();const cl=v=>Math.max(-.9,Math.min(.7,v));
    addEventListener('keydown',e=>{if(rb){e.preventDefault();SAVE.bind[rb]=e.code;rb=null;bkm();save();setUI();return}if(!e.repeat&&$('em-wheel')&&$('em-wheel').style.display==='grid'){if(e.code==='Escape'||e.code==='KeyJ'){$('em-wheel').style.display='none';if(run())lock();return}if(/^Digit[1-4]$/.test(e.code)){const b=$('em-wheel').querySelectorAll('[data-em]')[+e.code[5]-1];if(b)triggerEmote(+b.dataset.em);return}}
+if(!e.repeat&&vendOpen&&(e.code==='Escape'||e.code==='KeyF')){openVendShop(false);return}
 if(!e.repeat&&e.code==='Escape'&&P&&!over){if(csOpen){openCsShop(false);return}if(!touch){paused=!paused;menu(paused);if(!paused)lock();return}}
+
 if(!e.repeat&&e.code==='KeyO'&&(kind=='dm'||kind=='duel')&&P&&!over){openCsShop(!csOpen);return}if(!e.repeat&&me&&me.dead>0&&(kind=='dm'||kind=='ffat')&&P&&!over){if(e.code==='KeyE'){specCycle(1);return}if(e.code==='KeyQ'){specCycle(-1);return}if(e.code==='KeyR'){specPing();return}if(e.code==='ArrowLeft'){e.preventDefault();specGuide(Math.PI/2,'left');return}if(e.code==='ArrowUp'){e.preventDefault();specGuide(0,'forward');return}if(e.code==='ArrowDown'){e.preventDefault();specGuide(Math.PI,'back');return}if(e.code==='ArrowRight'){e.preventDefault();specGuide(-Math.PI/2,'right');return}}if(!e.repeat)keys[km[e.code]||e.code]=1});addEventListener('keyup',e=>{keys[km[e.code]||e.code]=0});
 
 
