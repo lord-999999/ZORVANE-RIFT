@@ -684,7 +684,8 @@ body.light .fs{background:rgba(255,255,255,.8);color:#0f172a}</style>
 
  <script id="__snap">window.__PRE=document.documentElement.outerHTML;</script>
  <script>
-                const $=id=>document.getElementById(id),cv=$('c'),gl=cv.getContext('webgl',{antialias:true,alpha:false,powerPreference:'high-performance'}),R=Math.random;
+                                const $=id=>document.getElementById(id),cv=$('c'),gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'high-performance'}),R=Math.random;
+
 
 
 
@@ -1795,7 +1796,8 @@ const CD_LAMBO=[
      rarely-needed safety net (see loop() below) instead of pre-blurring everything. */
   let _dynScale=1;
   const LOW=touch&&((navigator.deviceMemory||4)<=4||(navigator.hardwareConcurrency||8)<=4);
-                function rs(){const d=devicePixelRatio||1,gq=SAVE.gfx!=null?SAVE.gfx:(LOW?0:2),maxCap=gq===2?Math.min(d,2.5):gq===1?Math.min(d,1.65):Math.min(d,1.15),r=Math.max(gq===0?.75:1,maxCap*_dynScale),odpr=Math.min(d,gq===2?2.25:1.5);cv.width=Math.max(1,innerWidth*r|0);cv.height=Math.max(1,innerHeight*r|0);gl.viewport(0,0,cv.width,cv.height);const oc=$('o'),ow=Math.max(1,innerWidth*odpr|0),oh=Math.max(1,innerHeight*odpr|0);oc.style.width='100%';oc.style.height='100%';if(oc.width!==ow)oc.width=ow;if(oc.height!==oh)oc.height=oh}
+                                function rs(){const d=devicePixelRatio||1,gq=SAVE.gfx!=null?SAVE.gfx:(LOW?0:1),maxCap=gq===2?Math.min(d,1.75):gq===1?Math.min(d,1.35):1,r=Math.max(gq===0?.75:1,maxCap*_dynScale),odpr=Math.min(d,gq===2?1.5:1.25);cv.width=Math.max(1,innerWidth*r|0);cv.height=Math.max(1,innerHeight*r|0);gl.viewport(0,0,cv.width,cv.height);const oc=$('o'),ow=Math.max(1,innerWidth*odpr|0),oh=Math.max(1,innerHeight*odpr|0);oc.style.width='100%';oc.style.height='100%';if(oc.width!==ow)oc.width=ow;if(oc.height!==oh)oc.height=oh}
+
 
 
 
@@ -2458,20 +2460,26 @@ o.fillStyle='#050811';o.beginPath();o.arc(px,pz,c===me?4.8:4.0,0,7);o.fill();o.f
      if(c.pk&&c.bush<=0&&c.bcd<=0&&R()<(c.hp<60?.02:.006)){if((c.pk=='shield'||c.pk=='healaura'||c.pk=='bush'||c.pk=='ghost')&&c.hp<75)usePow(c);else if(c.pk=='dash'&&bd>6&&bd<22&&(c.dchg===undefined||c.dchg>0))usePow(c);else if((c.pk=='aura'||c.pk=='speed'||c.pk=='scan'||c.pk=='pierce')&&bd<24)usePow(c)}
      c.bu-=dt;if(c.bu<-.7)c.bu=.9;
      if(c.bu>0&&c.cd<=0&&c.rl<=0&&(c.inv[c.cur].a>0||WP[c.inv[c.cur].k].melee)&&Math.abs(d)<.25&&bd<WP[c.inv[c.cur].k].rg*.9)shoot(c,dir,(.05+bd*.0022)*(1.7-1.3*c.sk2))
-        }else{
+                }else{
      c.cr=0;c.stt-=dt;if(c.stt<=0){c.st=R()<.5?-1:1;c.stt=.9+R()*1.3}
-     const blk=ang=>hit(c.x+Math.sin(ang)*2.2,c.z+Math.cos(ang)*2.2,c.y)||hit(c.x+Math.sin(ang)*4.2,c.z+Math.cos(ang)*4.2,c.y);
-     let flank=c.yaw+c.st*.45;
-     if(blk(c.yaw)||blk(flank)){
-      const s1=c.st,s2=-c.st;
-      if(!blk(c.yaw+s1*1.05))flank=c.yaw+s1*1.05;
-      else if(!blk(c.yaw+s2*1.05))flank=c.yaw+s2*1.05;
-      else if(!blk(c.yaw+s1*1.65))flank=c.yaw+s1*1.65;
-      else if(!blk(c.yaw+s2*1.65))flank=c.yaw+s2*1.65;
-      else flank=c.yaw+s1*2.35;
+     c._flT=(c._flT||0)-dt;
+     if(c._flT<=0){
+      c._flT=.2+R()*.1;
+      const blk=ang=>hit(c.x+Math.sin(ang)*2.5,c.z+Math.cos(ang)*2.5,c.y);
+      let flank=c.yaw+c.st*.45;
+      if(blk(c.yaw)||blk(flank)){
+       const s1=c.st,s2=-c.st;
+       if(!blk(c.yaw+s1*1.05))flank=c.yaw+s1*1.05;
+       else if(!blk(c.yaw+s2*1.05))flank=c.yaw+s2*1.05;
+       else if(!blk(c.yaw+s1*1.75))flank=c.yaw+s1*1.75;
+       else flank=c.yaw+s2*1.75;
+      }
+      c._flAng=flank;
      }
-     fx=Math.sin(flank);fz=Math.cos(flank)
+     const flk=c._flAng!=null?c._flAng:(c.yaw+c.st*.45);
+     fx=Math.sin(flk);fz=Math.cos(flk)
     }
+
 
    }else{
     c.cr=0;c.rmT=(c.rmT||0)-dt;
@@ -3186,12 +3194,13 @@ if(c.dead<=0&&c.bush>0&&c.pk=='shield'&&Math.abs(c.x-cx)<cull&&Math.abs(c.z-cz)<
     hud();
     ov(dt);
     _perfAcc+=dt;
-    if(_perfAcc>=.6){
+        if(_perfAcc>=.4){
      const _ms=_ft;
-     if(_ms>28&&_dynScale>.6){_dynScale=Math.max(.6,_dynScale-.1);rs()}
-     else if(_ms<19&&_dynScale<1){_dynScale=Math.min(1,_dynScale+.03);rs()}
+     if(_ms>22&&_dynScale>.65){_dynScale=Math.max(.65,_dynScale-.12);rs()}
+     else if(_ms<16&&_dynScale<1){_dynScale=Math.min(1,_dynScale+.03);rs()}
      _perfAcc=0;
     }
+
     if(typeof netNetHealthTick==='function')netNetHealthTick(dt);
     tilt+=(tiltT-tilt)*Math.min(1,dt*4);
     const tStr=!LOW&&Math.abs(tilt)>.15?'rotate('+tilt.toFixed(1)+'deg) scale(1.05)':'';
