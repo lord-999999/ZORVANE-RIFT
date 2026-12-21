@@ -1667,7 +1667,56 @@ const CD_LAMBO=[
   function exitCar(c){const v=c.car;if(!v)return;c.car=null;v.dr=null;v.y=0;c.x=v.x+Math.cos(v.yaw)*2.4;c.z=v.z-Math.sin(v.yaw)*2.4;c.y=0;if(hit(c.x,c.z,0)){c.x=v.x;c.z=v.z+3}for(const b of P)if(b.rd===v)b.rd=null}
   function enterCar(c){if(c.car)return exitCar(c);let b=null,bd=5;for(const v of CARS){const d=Math.hypot(v.x-c.x,v.z-c.z);if(d<bd&&!v.dr){bd=d;b=v}}if(!b)return;c.car=b;b.dr=c;const cap=VCAP[b.type||'car']!=null?VCAP[b.type||'car']:7;let n=0;for(const o of P)if(!mode&&o!==c&&!o.isP&&o.team===c.team&&o.dead<=0&&n<cap&&Math.hypot(o.x-b.x,o.z-b.z)<30){o.rd=b;n++}}
     let cruise=1,stv=0;
-    function drive(c,ax,ay,dt){const v=c.car,jet=v.type=='jet';
+    /* === patch: models, buy-back, re-entry, daily menu === */
+function zm(f){const G={};const tri=(a,b,d,c)=>{const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[d[0]-a[0],d[1]-a[1],d[2]-a[2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1,g=G[c]||(G[c]=[]);for(const p of[a,b,d])g.push(...p,n[0]/l,n[1]/l,n[2]/l,0,0)};
+const q=(a,b,d,e,c)=>{tri(a,b,d,c);tri(a,d,e,c)},m=p=>[-p[0],p[1],p[2]];
+const loft=(S,col,cap)=>{const R=S.map(s=>{const z=s[0],h=s.slice(1),r=[];for(let i=0;i<h.length;i+=2)r.push([h[i],h[i+1],z]);return r});for(let i=0;i<R.length-1;i++)for(let j=0;j<R[0].length-1;j++){const a=R[i][j],b=R[i+1][j],d=R[i+1][j+1],e=R[i][j+1],c=col(i,j);q(a,b,d,e,c);q(m(e),m(d),m(b),m(a),c)}if(cap)for(const r of[R[0],R[R.length-1]])for(let j=0;j<r.length-1;j++)q(r[j],m(r[j]),m(r[j+1]),r[j+1],cap)};
+const tube=(a,b,r,c,n=8,r2=r)=>{const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],ax=Math.abs(d[0])>Math.abs(d[2]),U=ax?[0,1,0]:[1,0,0],V=[d[1]*U[2]-d[2]*U[1],d[2]*U[0]-d[0]*U[2],d[0]*U[1]-d[1]*U[0]],l=Math.hypot(...V)||1,pt=(p,t,rr)=>p.map((x,k)=>x+rr*(Math.cos(t)*U[k]+Math.sin(t)*V[k]/l));for(let i=0;i<n;i++){const s=i/n*6.2832,t=(i+1)/n*6.2832;q(pt(a,s,r),pt(a,t,r),pt(b,t,r2),pt(b,s,r2),c);tri(a,pt(a,t,r),pt(a,s,r),c);tri(b,pt(b,s,r2),pt(b,t,r2),c)}};
+f(q,loft,tube,m);return Object.keys(G).map(k=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(G[k]),gl.STATIC_DRAW);return{b,n:G[k].length/8,c:k.split(',').map(Number)}})}
+function zd(mesh,x,y,z,sc,ry){const s=Math.sin(ry)*sc,k=Math.cos(ry)*sc;gl.uniformMatrix4fv(uM,false,new Float32Array([k,0,-s,0,0,sc,0,0,s,0,k,0,x,y,z,1]));gl.bindTexture(gl.TEXTURE_2D,whiteTex);fitU(null);for(const p of mesh){gl.bindBuffer(gl.ARRAY_BUFFER,p.b);meshPtr();gl.uniform4f(uC,...p.c,1);gl.drawArrays(gl.TRIANGLES,0,p.n)}gl.bindBuffer(gl.ARRAY_BUFFER,cubeBuf);meshPtr()}
+let ZM=null;function zmodels(){if(ZM)return ZM;const O=[.96,.38,.04],K=[.05,.05,.06],GL=[.1,.16,.22],W=[.85,.92,1],RD=[.8,.05,.05],CH=[.5,.52,.56];
+const wheel=(tube,x,y,z,r,w)=>{const s=Math.sign(x)||1;tube([x-w/2,y,z],[x+w/2,y,z],r,K,18);tube([x+s*w/2,y,z],[x+s*(w/2+.01),y,z],r*.7,CH,18);tube([x+s*(w/2+.012),y,z],[x+s*(w/2+.018),y,z],r*.62,K,18);for(let i=0;i<5;i++)for(const o of[-.12,.12]){const a=i*1.2566;tube([x+s*(w/2+.035),y,z],[x+s*(w/2+.025),y+Math.sin(a+o)*r*.68,z+Math.cos(a+o)*r*.68],.022,[.12,.12,.14],5)}tube([x+s*w/2,y,z],[x+s*(w/2+.05),y,z],.05,CH)};
+const car=zm((q,loft,tube,m)=>{const both=(a,b,c,d,col)=>{q(a,b,c,d,col);q(m(d),m(c),m(b),m(a),col)};
+/* z, then half-profile x,y: floor, sill, waist, shoulder, deck, centre */
+loft([[-2.3,.7,.36,.9,.45,.93,.7,.9,.92,.5,.95,0,.95],[-1.85,.78,.24,1.02,.4,1.03,.75,.97,.97,.55,.98,0,.99],[-1.35,.78,.2,1.04,.36,1.05,.74,.99,1.0,.55,.96,0,.97],[-.8,.78,.2,.98,.34,.9,.62,.96,.9,.55,.92,0,.93],[.2,.78,.2,.94,.34,.89,.6,.92,.82,.55,.84,0,.86],[.9,.8,.2,.98,.36,1.0,.65,.95,.86,.5,.8,0,.82],[1.4,.8,.2,1.0,.36,1.01,.6,.93,.82,.45,.72,0,.74],[1.95,.76,.22,.95,.34,.95,.5,.82,.64,.4,.6,0,.62],[2.35,.6,.24,.72,.3,.72,.38,.62,.45,.3,.45,0,.47]],(i,j)=>j==0?K:O,K);
+/* canopy: windshield, roof, rear glass */
+loft([[-1.25,.56,.95,.42,.99,0,1.0],[-.55,.76,.92,.52,1.27,0,1.3],[0,.78,.88,.57,1.31,0,1.35],[.95,.76,.82,.68,.83,0,.85]],(i,j)=>(i==1&&j==1)?K:GL);
+for(const s of[1,-1]){const X=x=>x*s;tube([X(.77),.84,.95],[X(.57),1.31,0],.03,O);tube([X(.57),1.31,0],[X(.52),1.27,-.55],.03,O);tube([X(.52),1.27,-.55],[X(.62),.98,-1.3],.04,O);
+/* side intake scoop */q([X(1.06),.82,-.62],[X(1.06),.78,-1.3],[X(1.065),.42,-1.12],[X(1.0),.56,-.55],K);tube([X(1.07),.84,-.55],[X(1.07),.8,-1.35],.035,O);
+/* mirrors */tube([X(.8),.92,.65],[X(1.08),1.0,.58],.025,K);tube([X(1.02),1.02,.58],[X(1.22),1.02,.55],.07,O,8,.05);
+/* headlight blades, intakes, fender line, side skirt */q([X(.42),.69,2.02],[X(.84),.83,1.5],[X(.86),.79,1.52],[X(.55),.66,1.98],W);q([X(.3),.43,2.36],[X(.68),.4,2.36],[X(.76),.25,2.3],[X(.4),.24,2.36],K);tube([X(.99),.24,1.0],[X(1.0),.22,-.9],.05,K);tube([X(.9),.9,1.5],[X(.72),.66,2.2],.012,K);tube([X(.95),.62,.55],[X(.93),.82,-.35],.008,K);
+/* canards, wing stands, tail lamps, exhaust */q([X(.7),.3,2.38],[X(1.04),.34,1.9],[X(1.02),.24,1.9],[X(.7),.22,2.38],K);tube([X(.62),.95,-1.95],[X(.66),1.3,-2.2],.035,K);tube([X(.3),.76,-2.31],[X(.82),.8,-2.31],.045,RD);tube([X(.14),.5,-2.2],[X(.14),.5,-2.38],.07,CH)
+;wheel(tube,X(.93),.37,1.45,.37,.26);wheel(tube,X(.95),.4,-1.4,.4,.32);tube([X(.82),.37,1.45],[X(1.02),.37,1.45],.45,K,18);tube([X(.82),.4,-1.4],[X(1.02),.4,-1.4],.48,K,18)}
+/* wing, splitter, diffuser, hood vent, nose */loft([[-2.42,0,1.3,1.08,1.3,1.08,1.34,0,1.34],[-2.1,0,1.31,1.08,1.31,1.08,1.33,0,1.33]],()=>K,K);for(const s of[1,-1])tube([s*1.08,1.2,-2.3],[s*1.08,1.42,-2.3],.03,K);
+loft([[2.1,0,.16,1.0,.16,1.0,.22,0,.22],[2.46,0,.16,.72,.16,.72,.21,0,.21]],()=>K,K);both([0,.87,1.0],[.42,.83,1.2],[.25,.78,1.35],[0,.81,1.25],K);q([-.22,.42,2.37],[.22,.42,2.37],[.26,.26,2.36],[-.26,.26,2.36],K);q([-.7,.5,-2.32],[.7,.5,-2.32],[.62,.3,-2.32],[-.62,.3,-2.32],K)});
+const bike=zm((q,loft,tube)=>{for(const z of[1.05,-.95]){tube([-.08,.36,z],[.08,.36,z],.36,K,20);tube([-.09,.36,z],[.09,.36,z],.23,CH,20);tube([-.095,.36,z],[.095,.36,z],.19,K,20);for(let i=0;i<6;i++){const a=i*1.047;tube([0,.36,z],[0,.36+Math.sin(a)*.22,z+Math.cos(a)*.22],.025,CH,5)}}
+loft([[-1.15,.02,.98,.09,1.04,0,1.08],[-.6,.12,.78,.15,.92,0,.95],[-.15,.14,.76,.19,.9,0,.88],[.1,.18,.82,.24,1.04,0,1.14],[.45,.16,.84,.22,1.02,0,1.12],[.65,.1,.88,.12,.96,0,.99]],(i,j)=>i<2&&j==1?K:O,O);
+loft([[-.35,.1,.3,.15,.55,.12,.7,0,.72],[.45,.14,.26,.22,.55,.18,.82,0,.84],[.75,.08,.36,.2,.68,.14,.9,0,.92]],(i,j)=>j==0?K:O,K);
+loft([[.65,.14,.82,.2,.98,0,1.05],[1.02,.12,.84,.14,.98,0,1.0],[1.18,.04,.86,.05,.9,0,.92]],()=>O,W);
+q([-.11,1.05,.72],[.11,1.05,.72],[.06,1.26,.55],[-.06,1.26,.55],GL);
+for(const s of[1,-1]){tube([s*.11,.36,1.05],[s*.11,1.04,.68],.035,CH);tube([s*.11,.36,-.95],[s*.1,.5,-.1],.04,K);tube([s*.08,1.05,.68],[s*.36,1.06,.55],.022,K);tube([s*.3,1.06,.57],[s*.4,1.06,.53],.035,K)}
+tube([.17,.36,.3],[.19,.34,-.3],.045,CH);tube([.19,.34,-.3],[.2,.58,-1.15],.06,CH,10,.09);tube([-.14,.5,0],[.14,.5,0],.16,[.2,.2,.22],10);tube([-.05,.92,-1.14],[.05,.92,-1.14],.035,RD)});
+const dome=(loft,tube,cols,r,h,y)=>{const N=10,S=5;for(let j=0;j<S;j++){const a=j/S*1.5708,b=(j+1)/S*1.5708;for(let i=0;i<N;i++){const t=i/N*6.2832,u=(i+1)/N*6.2832,p=(el,an)=>[Math.cos(el)*Math.cos(an)*r,y+Math.sin(el)*h,Math.cos(el)*Math.sin(an)*r],c=cols[(i*3+j*5)%7%cols.length];tube.q(p(a,t),p(a,u),p(b,u),p(b,t),c)}}};
+const mush=c=>zm((q,loft,tube)=>{tube([0,0,0],[0,.2,0],.07,[.93,.89,.78],10,.055);tube.q=q;tube([0,.19,0],[0,.2,0],.18,[.85,.8,.65],14);dome(loft,tube,[c],.19,.16,.2);for(let i=0;i<5;i++){const a=i*1.26,p=[Math.cos(a)*.12,.33,Math.sin(a)*.12];tube(p,[p[0],.345,p[2]],.028,[1,1,.95],6)}});
+const helm=c=>zm((q,loft,tube)=>{tube.q=q;dome(loft,tube,[c,c.map(v=>+(v*.7).toFixed(3)),c.map(v=>+(v*.85).toFixed(3))],.26,.24,.04);tube([0,.02,0],[0,.08,0],.29,K,16);tube([0,.2,.2],[0,.2,.27],.06,CH)});
+const vest=c=>zm((q,loft,tube)=>{const d=c.map(v=>+(v*.65).toFixed(3));for(const z of[-.1,.1]){loft([[z-.05,.22,0,.25,.25,.2,.4,.19,.56,.09,.56,.07,.42,0,.4]],()=>c);loft([[z-.05,.22,0,.25,.25,.2,.4,.19,.56,.09,.56,.07,.42,0,.4],[z+.05,.22,0,.25,.25,.2,.4,.19,.56,.09,.56,.07,.42,0,.4]],(i,j)=>j%2?c:d,c)}for(const x of[-.13,0,.13])tube([x,.08,.17],[x,.2,.17],.055,d,6);for(const y of[.06,.24])tube([-.25,y,.155],[.25,y,.155],.018,K)});
+const L=[[.55,.6,.65],[.25,.65,.95],[.95,.75,.15]];return ZM={car,bike,m:[[.85,.15,.2],[.95,.35,.15],[1,.75,.12]].map(mush),h:L.map(helm),v:L.map(vest)}}
+const _cd=carDraw;carDraw=function(c){const t=c.type||'car';if((t==='car'||t==='bike')&&!SKIN_TEX.vehicle){const M=zmodels()[t],s=c.s||1;zd(M.map(p=>p.c+''==='0.96,0.38,0.04'&&c.c?{b:p.b,n:p.n,c:c.c}:p),c.x,c.y||0,c.z,s,c.yaw)}else _cd(c)};
+const _ec=enterCar;enterCar=function(c){if(!c.car&&c.isP){const v=CARS.find(v=>v.dr&&v.dr!==c&&!mode&&v.dr.team===c.team&&Math.hypot(v.x-c.x,v.z-c.z)<6);if(v){c.rd=v;c.liftT=0;return}}return _ec(c)};
+/* buy-back */
+const COST=300,zb=document.createElement('button'),zl=document.createElement('div');zb.textContent='🔁';zb.title='Buy back (H)';zb.style.cssText='display:none;position:fixed;left:50%;top:58%;transform:translateX(-50%);z-index:60;width:58px;height:58px;border-radius:50%;font-size:28px;background:#0b1830;border:3px solid #38bdf8;pointer-events:auto;touch-action:manipulation';zl.style.cssText='display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:61;background:#0b1830;border:2px solid #38bdf8;border-radius:14px;padding:12px;min-width:230px;max-height:80vh;overflow:auto;color:#fff;text-align:center;pointer-events:auto';document.body.append(zb,zl);
+const fallen=c=>P.filter(o=>o!==c&&o.team===c.team&&o.dead>0),station=(c,r)=>[...VENDS,...REVIVES].some(v=>Math.hypot(v.x-c.x,v.z-c.z)<r);
+function back(by,f){by.ffcoin-=COST;f.out=0;f.dead=0;f.down=0;f.rs=1;f.zdt=0;redeploy(f);feed.push({s:'🔁 '+by.name+' bought back '+f.name,t:5})}
+function openBB(){const L=fallen(me);zl.innerHTML='<b>Buy back · '+COST+' FF coins</b><div>You have '+(me.ffcoin||0)+'</div>';for(const f of L){const b=document.createElement('button');b.className='o';b.style.cssText='display:block;width:100%;margin-top:6px';b.textContent=f.name;b.onclick=()=>{if((me.ffcoin||0)>=COST&&f.dead>0&&me.dead<=0){back(me,f);zl.style.display='none'}else b.textContent=f.name+' — not enough coins'};zl.append(b)}const x=document.createElement('button');x.className='o';x.textContent=L.length?'Close':'No fallen teammates · Close';x.onclick=()=>zl.style.display='none';zl.append(x);zl.style.display='block';document.exitPointerLock&&document.exitPointerLock()}
+zb.onclick=openBB;addEventListener('keydown',e=>{if(e.code==='KeyH'&&zb.style.display!=='none')openBB()});
+setInterval(()=>{if(!P||!me||over||paused||mode||!SURV()){zb.style.display=zl.style.display='none';return}const near=me.dead<=0&&!me.dropPh&&station(me,5);zb.style.display=near?'block':'none';if(!near)zl.style.display='none';
+for(const f of P)if(f.dead>0)f.zdt=(f.zdt||0)+.5;else f.zdt=0;
+for(const c of P){if(c.isP||c.net||c.dead>0||c.down||c.dropPh)continue;c.ffcoin=(c.ffcoin||0)+3;if(c.ffcoin<COST)continue;const f=fallen(c).sort((a,b)=>b.isP-a.isP)[0];if(f&&!f.net&&f.zdt>8&&(station(c,30)||f.zdt>30))back(c,f)}
+const k=document.querySelector('[data-k="E"]');if(k&&!me.rd&&!me.car&&CARS.some(v=>v.dr&&v.dr.team===me.team&&Math.hypot(v.x-me.x,v.z-me.z)<6))k.style.display=''},500);
+/* daily & gifts menu */
+{const sq=$('zv-squad'),d=document.createElement('div');d.className='cfg-panel';d.id='zv-daily';d.innerHTML='<div class="cfg-hdr"><span>🎁 Daily Login, Bounties &amp; Rank</span></div>';for(const id of['daily-streak','bounties','rank-track','career-stats']){const e=$(id);if(e)d.append(e)}sq.after(d);const a=document.querySelector('[data-go="zv-squad"]');if(a){const n=a.cloneNode();n.href='#zv-daily';n.dataset.go='zv-daily';n.textContent='🎁 Daily';a.after(n)}const st=document.createElement('style');st.textContent='#menu[data-pg=lobby] #zv-daily{display:none!important}#zv-daily>div{max-width:100%;flex-wrap:wrap;justify-content:center}';document.head.append(st)}
+
+function drive(c,ax,ay,dt){const v=c.car,jet=v.type=='jet';
      if(c.isP){const cl1=x=>Math.max(-1,Math.min(1,x));ax=cl1(ax+stv+(keys.STR?1:0)-(keys.STL?1:0));
       let br=!!keys.BRK;
       if(autoRun){br=br||!!keys.KeyS||jy>.6;cruise=Math.max(0,Math.min(1,cruise+((keys.THR?.9:0)-(br?1.8:0))*dt));ay=cruise;
@@ -2028,9 +2077,9 @@ const CD_LAMBO=[
 
    if(d[1]<0){const t=-o[1]/d[1];if(t>=0&&t<best){best=t;r={t,g:1}}}
       if(ch)for(const c of P){if(c===ig||c.dead>0||(!mode&&ig&&c.team===ig.team))continue;
-    for(const[y,rad,hd]of[[1.78,.25,1],[1.15,.44,0],[.52,.4,0]]){const t=raySph(o,d,[c.x,c.y+y*(c.cr?.72:1),c.z],rad);if(t>=0&&t<best){best=t;r={t,c,hd}}}}
+    for(const[y,rad,hd]of[[1.78,.25,1],[1.15,.44,0],[.52,.4,0]]){const t=raySph(o,d,[c.x,c.y+y*(c.cr?.82:1),c.z],rad);if(t>=0&&t<best){best=t;r={t,c,hd}}}}
 
-   if(ch&&PET&&ig&&ig!==me&&(mode||ig.team!==me.team)){const t=raySph(o,d,[PET.x,PET.cy,PET.z],PET.r);if(t>=0&&t<best){best=t;r={t,pet:1}}}if(r)r.pt=[o[0]+d[0]*r.t,o[1]+d[1]*r.t,o[2]+d[2]*r.t];return r}
+   if(ch&&PET&&!(r&&r.c)&&ig&&ig!==me&&(mode||ig.team!==me.team)){const t=raySph(o,d,[PET.x,PET.cy,PET.z],PET.r);if(t>=0&&t<best){best=t;r={t,pet:1}}}if(r)r.pt=[o[0]+d[0]*r.t,o[1]+d[1]*r.t,o[2]+d[2]*r.t];return r}
 
   const pal=[[.2,.45,.9],[.95,.5,.15],[.2,.75,.4],[.85,.25,.35],[.7,.4,.9],[.9,.85,.25],[.2,.8,.8],[.85,.85,.85]];
   const SK=[[.95,.78,.66],[.82,.62,.46],[.58,.4,.3],[.38,.26,.2]],HR=[[.1,.08,.06],[.35,.2,.1],[.75,.6,.3],[.15,.15,.18]];
@@ -3207,8 +3256,8 @@ function aurafx(H,bx,by,bz,col,tm,n,r,al){for(let i=0;i<n;i++){const p=i/n*6.283
    for(let i=0,n=L.length;i<n;i++){const q=L[i];if(Math.abs(q.x-cx)>cull||Math.abs(q.z-cz)>cull)continue;const qy=q.y||0;if(q.crate){const pulse=.06*Math.sin(tm*2+i);box(q.x,qy+.42+pulse,q.z,tm*.18,1.05,.82,.82,[.16,.2,.25]);box(q.x,qy+.86+pulse,q.z,tm*.18,1.12,.16,.9,[.88,.48,.12]);box(q.x,qy+.45+pulse,q.z,tm*.18,1.13,.12,.92,[.92,.72,.28]);box(q.x,qy+.92+pulse,q.z,tm*.18,.16,.18,.96,[.12,.16,.2]);box(q.x,qy+1.0+pulse,q.z,tm*.18,.22,.12,.22,[1,.78,.2]);}else{const wc=(WP[q.k]||WP.fist).c;box(q.x,qy+.55+bob,q.z,tm,.6,.25,.25,wc);box(q.x,qy+.15,q.z,0,.9,.05,.9,[wc[0]*.5,wc[1]*.5,wc[2]*.5])}}
             for(let i=0,n=Gr.length;i<n;i++){const g=Gr[i];box(g.x,g.y,g.z,0,.22,.22,.22,g.melt?[.35,1,.25]:g.smk?[.65,.68,.72]:[.15,.3,.15])}
 
-     for(const ar of ARMORS){if(Math.abs(ar.x-cx)>cull||Math.abs(ar.z-cz)>cull)continue;const ac=ar.lv===3?[.95,.75,.15]:ar.lv===2?[.25,.65,.95]:[.55,.6,.65];box(ar.x,.42+bob,ar.z,tm,ar.k==='vest'?.55:.42,ar.k==='vest'?.5:.36,.38,ac)}
-      for(const sh of SHROOMS){if(sh.t>0||Math.abs(sh.x-cx)>cull||Math.abs(sh.z-cz)>cull)continue;const sc=sh.lv===3?[1,.78,.15]:sh.lv===2?[.95,.32,.18]:[.85,.2,.25],sz=.32+sh.lv*.08;box(sh.x,.14,sh.z,0,.16,.28,.16,[.92,.88,.78]);box(sh.x,.32+bob*.4,sh.z,tm*.5,sz*1.5,.22,sz*1.5,sc)}
+     for(const ar of ARMORS){if(ar.dd||Math.abs(ar.x-cx)>cull||Math.abs(ar.z-cz)>cull)continue;zd(zmodels()[ar.k==='vest'?'v':'h'][(ar.lv||1)-1],ar.x,(ar.y||0)+.12+bob*.4,ar.z,1.1,ar.x)}
+      for(const sh of SHROOMS){if(sh.t>0||Math.abs(sh.x-cx)>cull||Math.abs(sh.z-cz)>cull)continue;zd(zmodels().m[(sh.lv||1)-1],sh.x,sh.y||0,sh.z,.8+sh.lv*.1,sh.x)}
    for(const fc of FFCOINS){if(Math.abs(fc.x-cx)>cull||Math.abs(fc.z-cz)>cull)continue;box(fc.x,.38+bob,fc.z,tm*2.2,.36,.36,.08,[1,.82,.15])}
    for(const v of VENDS){if(Math.abs(v.x-cx)>cull+10||Math.abs(v.z-cz)>cull+10)continue;box(v.x,1.15,v.z,0,1.2,2.3,.9,[.1,.35,.75]);box(v.x,1.35,v.z+.47,0,.85,1.2,.05,[.35,.85,1]);box(v.x,2.35,v.z,0,1.26,.16,.96,[1,.78,.15])}
    for(const rv of REVIVES){if(rv.used||Math.abs(rv.x-cx)>cull+20||Math.abs(rv.z-cz)>cull+20)continue;gl.depthMask(false);box(rv.x,.05,rv.z,tm*.5,8.5,.06,8.5,[.2,.85,1],.28);box(rv.x,16,rv.z,tm,1.1,32,1.1,[.3,.9,1],.14);gl.depthMask(true)}
@@ -4892,6 +4941,7 @@ b.onclick=function(){d.classList.add('open')};
 d.addEventListener('click',function(e){var x=e.target;if(x.classList.contains('zv-dbg'))d.classList.remove('open');var k=x.closest('button');if(k)go(k.dataset.pg)});
 setInterval(vis,300);vis();go('lobby');
 })();</script>
+<script>document.querySelectorAll('input[type=password]').forEach(function(i){var w=document.createElement('span'),b=document.createElement('button');w.style.cssText='display:inline-flex;align-items:center;gap:6px;max-width:100%';i.before(w);w.append(i,b);b.type='button';function set(show){i.type=show?'text':'password';b.setAttribute('aria-label',show?'Hide password':'Show password');b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'+(show?'<path d="M4 4l16 16"/>':'')+'</svg>'}b.style.cssText='flex:none;width:42px;height:42px;display:grid;place-items:center;background:#162040;color:#fde047;border:2px solid #456;border-radius:12px;cursor:pointer;pointer-events:auto';b.onclick=function(){set(i.type==='password')};set(false)})</script>
 </body>
 
 </html>
