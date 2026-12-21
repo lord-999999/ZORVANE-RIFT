@@ -2167,16 +2167,22 @@ function drive(c,ax,ay,dt){const v=c.car,jet=v.type=='jet';
    bx(-hw-.75,hw+.75,-.22,.22,top+2.9,top+3.12,'roof',[.42,.15,.12]);
    bx(3.5,4.7,-3,-1.8,top+1,top+3.8,'hwall',[.5,.25,.2]);bx(3.38,4.82,-3.12,-1.68,top+3.8,top+4.02,'hwall',trim)}
   let R0=0;
-  function addHouses(){HL=[];R0=0;if(!(kind=='dm'||SURV()))return;
+    function addHouses(){HL=[];R0=0;if(!(kind=='dm'||SURV()||isBetray()))return;
+
 
    if(MS<100){house(-31,-2,2);house(31,2,3);house(1,-12,2);return}
    const at=[];for(let n=0;n<2000&&at.length<90;n++){const x=(rnd()*2-1)*(MS-30),z=(rnd()*2-1)*(MS-30);if(at.some(a=>Math.hypot(a[0]-x,a[1]-z)<34))continue;at.push([x,z]);house(x,z,at.length%2?2:3)}}
   function build(m){GR=null;NS=0;WIN=[];W=[];V=[];K=[];L=[];Gr=[];DN=[];CHS=[];CARS=[];seed=m?911:337;const S=MS,wc=[.6,.58,.56];
    B(0,-S,2*S,1,5,wc);B(0,S,2*S,1,5,wc);B(-S,0,1,2*S,5,wc);B(S,0,1,2*S,5,wc);
    for(let i=0;i<26;i++)V.push({x:(rnd()*2-1)*S,y:.011,z:(rnd()*2-1)*S,w:5+rnd()*9,h:.02,l:5+rnd()*9,c:[.3+rnd()*.12,.48+rnd()*.1,.25]});
-   const bl=(x,z,w,l,c)=>{const h=3.6,t=.5,g=3.2,sw=(w-g)/2,sl=(l-g)/2;
-    B(x,z-l/2,w,t,h,c);B(x-w/2,z,t,l,h,c);B(x-w/2+sw/2,z+l/2,sw,t,h,c);B(x+w/2-sw/2,z+l/2,sw,t,h,c);
-    B(x+w/2,z-l/2+sl/2,t,sl,h,c);B(x+w/2,z+l/2-sl/2,t,sl,h,c);B(x-w*.2,z-l*.15,1.4,1.4,1.2,[.55,.38,.2])};
+      const bl=(x,z,w,l,c)=>{const h=3.6,t=.5,g=3.2,sw=(w-g)/2,sl=(l-g)/2,tr=c.map(v=>Math.max(.18,v*.72));
+    const wb=(bx2,bz2,bw,bl2,bh,bc,k2='hwall')=>W.push({x:bx2,y:bh/2,z:bz2,w:bw,h:bh,l:bl2,c:bc,k:k2});
+    wb(x,z-l/2,w,t,h,c);wb(x-w/2,z,t,l,h,c);wb(x-w/2+sw/2,z+l/2,sw,t,h,c);wb(x+w/2-sw/2,z+l/2,sw,t,h,c);
+    wb(x+w/2,z-l/2+sl/2,t,sl,h,c);wb(x+w/2,z+l/2-sl/2,t,sl,h,c);
+    wb(x,z,w-.4,l-.4,.05,[.56,.40,.25],'hfloor');
+    for(const sx of[-1,1])for(const sz of[-1,1])wb(x+sx*w/2,z+sz*l/2,.7,.7,h+.15,tr);
+    B(x-w*.2,z-l*.15,1.4,1.4,1.2,[.55,.38,.2])};
+
    if(!m){[[-24,-20,12,10],[22,-22,10,12],[-26,8,10,10],[2,2,14,12],[26,10,10,10],[-8,26,12,10],[20,26,12,8]].forEach((b,i)=>bl(b[0],b[1],b[2],b[3],[[.8,.72,.58],[.75,.55,.5],[.6,.68,.75]][i%3]));
     for(let i=0;i<34;i++){const s=1.2+rnd()*1.1;B((rnd()*2-1)*(S-4),(rnd()*2-1)*(S-4),s,s,rnd()<.5?1.2:2.4,[.55,.38,.2])}
     for(let i=0;i<36;i++){const x=(rnd()*2-1)*(S-3),z=(rnd()*2-1)*(S-3);B(x,z,.5,.5,2.4,[.4,.28,.16]);V.push({x,y:3.5,z,w:2.4,h:2.2,l:2.4,c:[.2,.45+rnd()*.15,.2]})}}
