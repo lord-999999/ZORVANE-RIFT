@@ -2560,22 +2560,25 @@ if(a.cash!=null){a.cash+=300;if(isBetray()&&t.traitor&&a.team===t.team){a.cash+=
 
 
 
-     if(isBetray()&&a&&a!==t&&a.team===t.team){
-    a.sleeper=0;
-    let wits=0;
-    for(const w of P){
-     if(w===a||w===t||w.dead>0||w.team!==a.team)continue;
-     const wd=Math.hypot(w.x-a.x,w.z-a.z);
-     if(wd<32&&!ray([w.x,w.y+1.6,w.z],norm([a.x-w.x,a.y+1.2-w.y-1.6,a.z-w.z]),wd-.5,w,false,w.team)){w.witnessed=w.witnessed||{};w.witnessed[a.i]=1;wits++}
-    }
-    if(t.witnessed)t.witnessed[a.i]=1;
-    if(!a.exposed&&(wits>=1||t.hp<=n)){
-     a.exposed=1;
-     if(a.isP){feed.push({s:'🚨 WITNESSES SPOTTED YOU! Your cover is blown!',t:5});snd(260,.3,.14,'sawtooth')}
-     else if(a.traitor){feed.push({s:'🕵️ '+esc(a.name)+' was caught backstabbing — TRAITOR EXPOSED!',t:5});snd(260,.3,.14,'sawtooth')}
-     else{feed.push({s:'⚠️ '+esc(a.name)+' committed friendly fire!',t:4})}
+          if(isBetray()&&a&&a!==t&&a.team===t.team){
+    if(!a.traitor&&!t.traitor)return;
+    if(a.traitor){
+     a.sleeper=0;
+     let wits=0;
+     for(const w of P){
+      if(w===a||w===t||w.dead>0||w.team!==a.team)continue;
+      const wd=Math.hypot(w.x-a.x,w.z-a.z);
+      if(wd<32&&!ray([w.x,w.y+1.6,w.z],norm([a.x-w.x,a.y+1.2-w.y-1.6,a.z-w.z]),wd-.5,w,false,w.team)){w.witnessed=w.witnessed||{};w.witnessed[a.i]=1;wits++}
+     }
+     if(t.witnessed)t.witnessed[a.i]=1;
+     if(!a.exposed&&(wits>=1||t.hp<=n)){
+      a.exposed=1;
+      if(a.isP){feed.push({s:'🚨 WITNESSES SPOTTED YOU! Your cover is blown!',t:5});snd(260,.3,.14,'sawtooth')}
+      else{feed.push({s:'🕵️ '+esc(a.name)+' was caught backstabbing — TRAITOR EXPOSED!',t:5});snd(260,.3,.14,'sawtooth')}
+     }
     }
    }
+
    if(a&&a!==t){a.rdmg=(a.rdmg||0)+Math.min(t.hp,n);a.totDmg=(a.totDmg||0)+Math.min(t.hp,n)}
    t.hp-=n;if(a&&a.isP&&a!==t){hm=.2;snd(hd?1150:900,.06,.07,'sine');DN.push({p:pt||[t.x,t.y+1.8,t.z],n,hd,t:.9})}
 
@@ -2823,15 +2826,16 @@ o.fillStyle='#050811';o.beginPath();o.arc(px,pz,c===me?4.8:4.0,0,7);o.fill();o.f
      });
      if(snapTarget){c.sleeper=0;e=snapTarget;bd=Math.hypot(e.x-c.x,e.z-c.z)}
     }
-    if(!e){
+        if(!e){
      for(const o of P){
       if(o===c||o.dead>0||hid(o,c))continue;
-      const knowsTraitor=(c.witnessed&&c.witnessed[o.i])||(o.traitor&&o.exposed);
+      const knowsTraitor=!!o.traitor&&((c.witnessed&&c.witnessed[o.i])||o.exposed);
       const isHostile=c.traitor?(c.sleeper?o.team!==c.team:o.trueTeam!==c.trueTeam):(o.team!==c.team||knowsTraitor);
       if(!isHostile)continue;
       const d=Math.hypot(o.x-c.x,o.z-c.z);if(d<bd){bd=d;e=o}
      }
     }
+
    }else{
     for(const o of P){if(o===c||o.dead>0||(!mode&&o.team===c.team))continue;if(hid(o,c))continue;const d=Math.hypot(o.x-c.x,o.z-c.z);if(d<bd){bd=d;e=o}}
    }
