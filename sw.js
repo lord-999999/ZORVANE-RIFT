@@ -1,7 +1,7 @@
 /* Zorvane Rift service worker: fresh when online, still opens offline */
 const C='zorvane-v1';
 const FB='https://www.gstatic.com/firebasejs/10.12.2/';
-const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png',
+const FILES=['./','index.html','manifest.json','zorvane-rift-complete-player-guide.html','icon-192.png','icon-512.png','icon-maskable-512.png',
   FB+'firebase-app-compat.js',FB+'firebase-database-compat.js',FB+'firebase-auth-compat.js'];
 self.addEventListener('install',e=>{self.skipWaiting();
   e.waitUntil(caches.open(C).then(c=>Promise.all(FILES.map(f=>c.add(f).catch(()=>{})))))});
